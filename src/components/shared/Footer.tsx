@@ -29,13 +29,8 @@ const quickLinks = [
   { label: "Sell Your Harvest", href: "/register" },
 ];
 
-async function getCurrentYear() {
-  "use cache";
-  return new Date().getFullYear();
-}
-
 export default async function Footer() {
-  const year = await getCurrentYear();
+  const year = new Date().getFullYear();
 
   return (
     <footer className="mt-12 border-t border-border/60 bg-secondary/20">
