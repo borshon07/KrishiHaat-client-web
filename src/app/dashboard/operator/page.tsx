@@ -1,3 +1,4 @@
+import OperatorStats from "@/components/dashboard/OperatorStats";
 import { requireRole } from "@/lib/session";
 
 export default async function OperatorPage() {
@@ -11,6 +12,7 @@ export default async function OperatorPage() {
           Your account is waiting for admin verification. You can create batches after you are verified.
         </p>
       )}
+      <OperatorStats />
     </div>
   );
 }

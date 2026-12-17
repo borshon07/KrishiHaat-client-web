@@ -1,9 +1,21 @@
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
+"use client";
+import StatsCards from "@/components/dashboard/StatsCards";
+import { useApi } from "@/hooks/useApi";
 
-export default async function DashboardPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) redirect("/login");
-  redirect(`/dashboard/${session.user.role}`);
+export default function UserPage() {
+  const { data, error } = useApi<{ orders: number; active: number; kg: number; spent: number }>("/api/user/stats");
+
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-bold">Overview</h1>
+      {error ? <p className="text-red-600">{error}</p> : !data ? (
+        <div className="h-24 animate-pulse rounded-xl bg-muted" />
+      ) : (
+        <StatsCards items={[
+          ["Total Orders", data.orders], ["Active Orders", data.active],
+          ["Total Kg Purchased", data.kg], ["Total Spent", `৳${data.spent}`],
+        ]} />
+      )}
+    </div>
+  );
 }
