@@ -1,6 +1,8 @@
 export type Batch = {
   _id: string;
+  cropId?: string;
   cropName: string;
+  category: string;
   title: string;
   description: string;
   image: string;
