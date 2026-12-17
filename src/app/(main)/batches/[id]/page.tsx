@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import OrderForm from "@/components/batch/OrderForm";
 import { auth } from "@/lib/auth";
 import type { Batch } from "@/types/batch";
 
@@ -14,7 +15,6 @@ export default async function BatchDetailsPage({ params }: { params: Promise<{ i
   const b: Batch = (await res.json()).data;
 
   const session = await auth.api.getSession({ headers: await headers() });
-  const role = session?.user.role;
   const closed =
     b.status !== "open" ? "This batch is no longer open."
     : new Date(b.harvestDate) <= new Date() ? "The harvest date has passed."
@@ -32,7 +32,7 @@ export default async function BatchDetailsPage({ params }: { params: Promise<{ i
   ];
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:grid-cols-2">
+    <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 py-8 md:grid-cols-2">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={b.image} alt={b.title} className="aspect-[4/3] w-full rounded-xl object-cover" />
       <div className="space-y-4">
@@ -63,13 +63,10 @@ export default async function BatchDetailsPage({ params }: { params: Promise<{ i
           </>
         ) : !session ? (
           <Link href={`/login?redirect=/batches/${b._id}`} className={button}>Pre-order now</Link>
-        ) : role !== "user" ? (
+        ) : session.user.role !== "user" ? (
           <p className="text-sm text-muted-foreground">Only buyers can place orders.</p>
         ) : (
-          <>
-            <button disabled className={`${button} opacity-50`}>Pre-order now</button>
-            <p className="text-sm text-muted-foreground">Ordering opens in the next step.</p>
-          </>
+          <OrderForm batch={b} buyer={session.user} />
         )}
       </div>
     </div>

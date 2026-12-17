@@ -1,3 +1,5 @@
+import PaymentMessage from "@/components/batch/PaymentMessage";
+
 export default function Page() {
-  return <div>(main)/payment/cancel</div>;
+  return <PaymentMessage title="Payment cancelled" />;
 }

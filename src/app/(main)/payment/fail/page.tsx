@@ -1,3 +1,5 @@
+import PaymentMessage from "@/components/batch/PaymentMessage";
+
 export default function Page() {
-  return <div>(main)/payment/fail</div>;
+  return <PaymentMessage title="Payment failed" />;
 }
