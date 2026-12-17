@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -21,6 +20,7 @@ import Logo from "./Logo";
 const links = [
   { href: "/", label: "Home" },
   { href: "/batches", label: "Harvest Batches" },
+  { href: "/ai-assistant", label: "AI Assistant" },
   { href: "/about", label: "About" },
 ];
 
@@ -94,20 +94,16 @@ export default function Navbar() {
         "
       >
         <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-
           {/* Logo */}
           <div className="shrink-0">
             <Logo />
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden items-center gap-2 md:flex">
-            {navLinks}
-          </div>
+          <div className="hidden items-center gap-2 md:flex">{navLinks}</div>
 
           {/* Right Actions */}
           <div className="flex items-center gap-3">
-
             {/* Theme Toggle */}
             <button
               type="button"
@@ -126,11 +122,7 @@ export default function Navbar() {
                 hover:bg-primary/10 hover:text-primary
               "
             >
-              {theme === "light" ? (
-                <Sun size={19} />
-              ) : (
-                <Moon size={19} />
-              )}
+              {theme === "light" ? <Sun size={19} /> : <Moon size={19} />}
             </button>
 
             {/* Login & Register */}
@@ -346,9 +338,7 @@ export default function Navbar() {
 
               {!isPending && user && (
                 <div className="mt-3 space-y-2 pt-4">
-                  <p className="px-4 text-sm font-semibold">
-                    {user.name}
-                  </p>
+                  <p className="px-4 text-sm font-semibold">{user.name}</p>
 
                   <Link
                     href="/dashboard"
