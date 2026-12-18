@@ -10,8 +10,12 @@ export default function NotFound() {
         <Sun size={48} className="text-amber-500" />
       </div>
       <h1 className="text-3xl font-bold">This field is empty</h1>
-      <p className="text-muted-foreground">The page you are looking for does not exist.</p>
-      <Link href="/" className="rounded-lg bg-green-700 px-5 py-2 text-white">Back to Home</Link>
+      <p className="text-muted-foreground">
+        The page you are looking for does not exist.
+      </p>
+      <Link href="/" className="rounded-lg bg-green-700 px-5 py-2 text-white">
+        Back to Home
+      </Link>
     </div>
   );
 }
