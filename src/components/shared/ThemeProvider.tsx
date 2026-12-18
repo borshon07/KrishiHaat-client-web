@@ -3,6 +3,7 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useSyncExternalStore,
@@ -14,6 +15,7 @@ type Theme = "light" | "dark";
 type ThemeContextType = {
   theme: Theme;
   toggleTheme: () => void;
+  setTheme: (theme: Theme) => void;
 };
 
 const STORAGE_KEY = "krishihaat-theme";
@@ -33,6 +35,14 @@ function getThemeSnapshot(): Theme {
 
 function getServerTheme(): Theme {
   return "light";
+}
+
+function applyTheme(theme: Theme) {
+  const root = document.documentElement;
+
+  root.classList.toggle("dark", theme === "dark");
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
 }
 
 function subscribe(callback: () => void) {
@@ -57,25 +67,27 @@ export function ThemeProvider({
   );
 
   useEffect(() => {
-    document.documentElement.classList.toggle(
-      "dark",
-      theme === "dark"
-    );
-
-    document.documentElement.dataset.theme = theme;
+    applyTheme(theme);
   }, [theme]);
 
-  function toggleTheme() {
-    const nextTheme: Theme =
-      theme === "light" ? "dark" : "light";
-
+  const setTheme = useCallback((nextTheme: Theme) => {
     localStorage.setItem(STORAGE_KEY, nextTheme);
+    applyTheme(nextTheme);
 
     window.dispatchEvent(new Event(THEME_EVENT));
-  }
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    const nextTheme: Theme =
+      getThemeSnapshot() === "light" ? "dark" : "light";
+
+    setTheme(nextTheme);
+  }, [setTheme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider
+      value={{ theme, toggleTheme, setTheme }}
+    >
       {children}
     </ThemeContext.Provider>
   );
