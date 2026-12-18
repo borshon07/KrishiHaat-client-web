@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { districts } from "@/lib/districts";
@@ -12,6 +13,7 @@ export default function RegisterPage() {
   const [role, setRole] = useState("user");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -27,7 +29,7 @@ export default function RegisterPage() {
       password: data.password,
       phone: data.phone,
       district: data.district,
-      farmName: data.farmName,
+      farmName: role === "operator" ? data.farmName : "",
       role,
     });
     setLoading(false);
@@ -41,7 +43,25 @@ export default function RegisterPage() {
       <h1 className="text-3xl font-bold text-green-700">Create account</h1>
       <input name="name" placeholder="Full Name" required className={input} />
       <input name="email" type="email" placeholder="Email" required className={input} />
-      <input name="password" type="password" placeholder="Password" required className={input} />
+
+      <div className="relative">
+        <input
+          name="password"
+          type={showPassword ? "text" : "password"}
+          placeholder="Password"
+          required
+          className={`${input} pr-10`}
+        />
+        <button
+          type="button"
+          onClick={() => setShowPassword((prev) => !prev)}
+          aria-label={showPassword ? "Hide password" : "Show password"}
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+        >
+          {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+        </button>
+      </div>
+
       {error && <p className="text-sm text-red-600">{error}</p>}
       <input name="phone" type="tel" placeholder="Phone" required className={input} />
       <select name="district" required defaultValue="" className={input}>

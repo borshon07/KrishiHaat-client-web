@@ -1,6 +1,7 @@
 "use client";
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 
@@ -11,6 +12,7 @@ function LoginForm() {
   const target = useSearchParams().get("redirect") ?? "";
   const next = /^\/(?![\/\\])/.test(target) ? target : "/dashboard";
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -35,7 +37,25 @@ function LoginForm() {
     <form onSubmit={handleSubmit} className="mx-auto my-10 max-w-md space-y-4 p-4">
       <h1 className="text-3xl font-bold text-green-700">Login</h1>
       <input name="email" type="email" placeholder="Email" required className={input} />
-      <input name="password" type="password" placeholder="Password" required className={input} />
+
+      <div className="relative">
+        <input
+          name="password"
+          type={showPassword ? "text" : "password"}
+          placeholder="Password"
+          required
+          className={`${input} pr-10`}
+        />
+        <button
+          type="button"
+          onClick={() => setShowPassword((prev) => !prev)}
+          aria-label={showPassword ? "Hide password" : "Show password"}
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+        >
+          {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+        </button>
+      </div>
+
       <button disabled={loading} className="w-full rounded-lg bg-green-700 py-2 text-white disabled:opacity-60">
         {loading ? "Please wait..." : "Login"}
       </button>
