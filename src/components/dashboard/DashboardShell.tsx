@@ -2,8 +2,20 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, LayoutDashboard, Menu, Package, PlusCircle, Receipt, Sprout, User, Users, X } from "lucide-react";
+import {
+  Home,
+  LayoutDashboard,
+  Menu,
+  Package,
+  PlusCircle,
+  Receipt,
+  Sprout,
+  User,
+  Users,
+  X,
+} from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import Image from "next/image";
 
 const menus = {
   user: [
@@ -27,7 +39,13 @@ const menus = {
 
 type ShellUser = { name: string; role: string; image?: string | null };
 
-export default function DashboardShell({ user, children }: { user: ShellUser; children: React.ReactNode }) {
+export default function DashboardShell({
+  user,
+  children,
+}: {
+  user: ShellUser;
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
   const { data } = authClient.useSession();
   const current = data?.user ?? user;
@@ -41,7 +59,12 @@ export default function DashboardShell({ user, children }: { user: ShellUser; ch
 
   return (
     <div className="flex min-h-screen bg-background text-foreground">
-      {open && <div onClick={() => setOpen(false)} className="fixed inset-0 z-40 bg-black/50 md:hidden" />}
+      {open && (
+        <div
+          onClick={() => setOpen(false)}
+          className="fixed inset-0 z-40 bg-black/50 md:hidden"
+        />
+      )}
 
       <aside
         className={`fixed inset-y-0 left-0 z-50 w-60 shrink-0 border-r bg-background p-3 transition-transform md:static md:visible md:translate-x-0 ${
@@ -49,10 +72,17 @@ export default function DashboardShell({ user, children }: { user: ShellUser; ch
         } ${collapsed ? "md:w-16" : ""}`}
       >
         <div className="mb-6 flex items-center justify-between px-2">
-          <Link href="/" className="flex items-center gap-2 font-bold text-green-700 dark:text-green-400">
+          <Link
+            href="/"
+            className="flex items-center gap-2 font-bold text-green-700 dark:text-green-400"
+          >
             <Sprout size={22} /> <span className={label}>KrishiHaat</span>
           </Link>
-          <button onClick={() => setOpen(false)} className="md:hidden" aria-label="Close menu">
+          <button
+            onClick={() => setOpen(false)}
+            className="md:hidden"
+            aria-label="Close menu"
+          >
             <X size={20} />
           </button>
         </div>
@@ -77,23 +107,40 @@ export default function DashboardShell({ user, children }: { user: ShellUser; ch
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between gap-3 border-b px-4 py-3">
           <div>
-            <button onClick={() => setOpen(true)} className="md:hidden" aria-label="Open menu">
+            <button
+              onClick={() => setOpen(true)}
+              className="md:hidden"
+              aria-label="Open menu"
+            >
               <Menu />
             </button>
-            <button onClick={() => setCollapsed(!collapsed)} className="hidden md:block" aria-label="Toggle sidebar">
+            <button
+              onClick={() => setCollapsed(!collapsed)}
+              className="hidden md:block"
+              aria-label="Toggle sidebar"
+            >
               <Menu />
             </button>
           </div>
           <div className="flex min-w-0 items-center gap-3">
-            <Link href="/" aria-label="Home"><Home size={20} /></Link>
+            <Link href="/" aria-label="Home">
+              <Home size={20} />
+            </Link>
             <div className="min-w-0 text-right">
               <p className="truncate text-sm font-semibold">{current.name}</p>
-              <p className="text-xs capitalize text-muted-foreground">{user.role}</p>
+              <p className="text-xs capitalize text-muted-foreground">
+                {user.role}
+              </p>
             </div>
             <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-green-700 text-white">
               {current.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={current.image} alt={current.name} className="h-full w-full object-cover" />
+                <Image
+                  src={current.image}
+                  alt={current.name}
+                  width={40}
+                  height={40}
+                  className="h-10 w-10 shrink-0 rounded-md object-cover"
+                />
               ) : (
                 current.name.charAt(0).toUpperCase()
               )}

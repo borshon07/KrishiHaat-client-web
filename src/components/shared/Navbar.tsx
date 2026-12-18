@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { useTheme } from "./ThemeProvider";
 import Logo from "./Logo";
+import Image from "next/image";
 
 const links = [
   { href: "/", label: "Home" },
@@ -247,11 +248,12 @@ export default function Navbar() {
                     "
                   >
                     {user.image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <Image
                         src={user.image}
                         alt={user.name || "User"}
-                        className="h-full w-full object-cover"
+                        width={40}
+                        height={40}
+                        className="h-10 w-10 shrink-0 rounded-md object-cover"
                       />
                     ) : (
                       user.name?.charAt(0).toUpperCase() || (
@@ -449,11 +451,12 @@ export default function Navbar() {
                     "
                   >
                     {user.image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <Image
                         src={user.image}
                         alt={user.name || "User"}
-                        className="h-full w-full object-cover"
+                        width={40}
+                        height={40}
+                        className="h-10 w-10 shrink-0 rounded-md object-cover"
                       />
                     ) : (
                       user.name?.charAt(0).toUpperCase() || (

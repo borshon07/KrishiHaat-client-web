@@ -5,12 +5,32 @@ import { toast } from "sonner";
 import AddBatchForm from "@/components/dashboard/AddBatchForm";
 import StatusBadge from "@/components/shared/StatusBadge";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { api } from "@/lib/api";
 import type { Batch } from "@/types/batch";
+import Image from "next/image";
 
-type Confirm = { title: string; text: string; path: string; method: string; body?: object; done: string };
+type Confirm = {
+  title: string;
+  text: string;
+  path: string;
+  method: string;
+  body?: object;
+  done: string;
+};
 
 export default function MyBatchesPage() {
   const [batches, setBatches] = useState<Batch[] | null>(null);
@@ -26,14 +46,19 @@ export default function MyBatchesPage() {
           setBatches([]);
           toast.error(e.message);
         }),
-    []
+    [],
   );
 
   useEffect(() => {
     load();
   }, [load]);
 
-  async function run(path: string, method: string, done: string, body?: object) {
+  async function run(
+    path: string,
+    method: string,
+    done: string,
+    body?: object,
+  ) {
     setBusy(true);
     try {
       await api(path, { method, body: body && JSON.stringify(body) });
@@ -55,7 +80,11 @@ export default function MyBatchesPage() {
         <div className="h-40 animate-pulse rounded-lg bg-muted" />
       ) : batches.length === 0 ? (
         <p className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">
-          No batches yet. <Link href="/dashboard/operator/add-batch" className="underline">Add your first batch</Link>.
+          No batches yet.{" "}
+          <Link href="/dashboard/operator/add-batch" className="underline">
+            Add your first batch
+          </Link>
+          .
         </p>
       ) : (
         <div className="overflow-x-auto rounded-lg border">
@@ -75,52 +104,109 @@ export default function MyBatchesPage() {
                 <TableRow key={b._id}>
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={b.image} alt={b.title} className="h-10 w-10 shrink-0 rounded-md object-cover" />
+                      <Image
+                        src={b.image}
+                        alt={b.title}
+                        width={40}
+                        height={40}
+                        className="h-10 w-10 shrink-0 rounded-md object-cover"
+                      />
                       <div>
                         <p className="font-medium">{b.title}</p>
-                        <p className="text-xs text-muted-foreground">{b.cropName}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {b.cropName}
+                        </p>
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell>{new Date(b.harvestDate).toLocaleDateString("en-GB")}</TableCell>
-                  <TableCell>{b.totalKg - b.availableKg} / {b.totalKg} kg</TableCell>
+                  <TableCell>
+                    {new Date(b.harvestDate).toLocaleDateString("en-GB")}
+                  </TableCell>
+                  <TableCell>
+                    {b.totalKg - b.availableKg} / {b.totalKg} kg
+                  </TableCell>
                   <TableCell>৳{b.pricePerKg}</TableCell>
-                  <TableCell><StatusBadge status={b.status} /></TableCell>
+                  <TableCell>
+                    <StatusBadge status={b.status} />
+                  </TableCell>
                   <TableCell>
                     <div className="flex gap-2">
-                      <Link href={`/dashboard/operator/my-batches/${b._id}`} className="self-center text-sm underline">
+                      <Link
+                        href={`/dashboard/operator/my-batches/${b._id}`}
+                        className="self-center text-sm underline"
+                      >
                         View Orders
                       </Link>
                       {b.status === "open" && (
                         <>
-                          <Button size="sm" variant="outline" onClick={() => setEditing(b)}>Edit</Button>
-                          <Button size="sm" disabled={busy}
-                            onClick={() => run(`/api/batches/${b._id}/status`, "PATCH", "Marked dispatched", { status: "dispatched" })}>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setEditing(b)}
+                          >
+                            Edit
+                          </Button>
+                          <Button
+                            size="sm"
+                            disabled={busy}
+                            onClick={() =>
+                              run(
+                                `/api/batches/${b._id}/status`,
+                                "PATCH",
+                                "Marked dispatched",
+                                { status: "dispatched" },
+                              )
+                            }
+                          >
                             Mark Dispatched
                           </Button>
-                          <Button size="sm" variant="outline"
-                            onClick={() => setConfirm({
-                              title: "Cancel this batch?",
-                              text: "All paid orders will become Refund Pending. This cannot be undone.",
-                              path: `/api/batches/${b._id}/status`, method: "PATCH",
-                              body: { status: "cancelled" }, done: "Batch cancelled",
-                            })}>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() =>
+                              setConfirm({
+                                title: "Cancel this batch?",
+                                text: "All paid orders will become Refund Pending. This cannot be undone.",
+                                path: `/api/batches/${b._id}/status`,
+                                method: "PATCH",
+                                body: { status: "cancelled" },
+                                done: "Batch cancelled",
+                              })
+                            }
+                          >
                             Cancel Batch
                           </Button>
                         </>
                       )}
                       {b.status === "dispatched" && (
-                        <Button size="sm" disabled={busy}
-                          onClick={() => run(`/api/batches/${b._id}/status`, "PATCH", "Marked delivered", { status: "delivered" })}>
+                        <Button
+                          size="sm"
+                          disabled={busy}
+                          onClick={() =>
+                            run(
+                              `/api/batches/${b._id}/status`,
+                              "PATCH",
+                              "Marked delivered",
+                              { status: "delivered" },
+                            )
+                          }
+                        >
                           Mark Delivered
                         </Button>
                       )}
-                      <Button size="sm" variant="destructive"
-                        onClick={() => setConfirm({
-                          title: "Delete this batch?", text: "This cannot be undone.",
-                          path: `/api/batches/${b._id}`, method: "DELETE", done: "Batch deleted",
-                        })}>
+                      <Button
+                        size="sm"
+                        variant="destructive"
+                        onClick={() =>
+                          setConfirm({
+                            title: "Delete this batch?",
+                            text: "This cannot be undone.",
+                            path: `/api/batches/${b._id}`,
+                            method: "DELETE",
+                            done: "Batch deleted",
+                          })
+                        }
+                      >
                         Delete
                       </Button>
                     </div>
@@ -139,7 +225,9 @@ export default function MyBatchesPage() {
           </DialogHeader>
           {editing && (
             <AddBatchForm
-              name={editing.operatorName} email={editing.operatorEmail} farmName={editing.farmName}
+              name={editing.operatorName}
+              email={editing.operatorEmail}
+              farmName={editing.farmName}
               batch={editing}
               onDone={() => {
                 setEditing(null);
@@ -157,9 +245,17 @@ export default function MyBatchesPage() {
           </DialogHeader>
           <p className="text-sm text-muted-foreground">{confirm?.text}</p>
           <div className="flex justify-end gap-2">
-            <Button variant="outline" onClick={() => setConfirm(null)}>Go back</Button>
-            <Button variant="destructive" disabled={busy}
-              onClick={() => confirm && run(confirm.path, confirm.method, confirm.done, confirm.body)}>
+            <Button variant="outline" onClick={() => setConfirm(null)}>
+              Go back
+            </Button>
+            <Button
+              variant="destructive"
+              disabled={busy}
+              onClick={() =>
+                confirm &&
+                run(confirm.path, confirm.method, confirm.done, confirm.body)
+              }
+            >
               Confirm
             </Button>
           </div>
