@@ -18,7 +18,7 @@ async function getLatest(): Promise<Batch[]> {
 const steps = [
   ["Choose a Harvest", "Browse open batches from verified farmer groups."],
   ["Pre-order in kg", "Pick the amount your family needs."],
-  ["Pay Securely", "Pay online through SSLCommerz."],
+  ["Pay Securely", "Pay online through Stripe."],
   ["Delivered After Harvest", "Get it fresh once it is picked."],
 ];
 

@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   Menu,
   X,
@@ -11,6 +11,8 @@ import {
   ChevronDown,
   LayoutDashboard,
   LogOut,
+  Leaf,
+  UserRound,
 } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
@@ -26,18 +28,82 @@ const links = [
 
 export default function Navbar() {
   const pathname = usePathname();
-  const router = useRouter();
 
   const { data: session, isPending } = authClient.useSession();
   const { theme, toggleTheme } = useTheme();
 
   const [menu, setMenu] = useState(false);
   const [profile, setProfile] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  const profileRef = useRef<HTMLDivElement>(null);
 
   const user = session?.user;
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
+
+  // Close menus when route changes
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      setMenu(false);
+      setProfile(false);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [pathname]);
+
+  // Close profile dropdown when clicking outside
+  useEffect(() => {
+    function handleOutsideClick(event: MouseEvent) {
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(event.target as Node)
+      ) {
+        setProfile(false);
+      }
+    }
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setProfile(false);
+        setMenu(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  async function logout() {
+    if (isLoggingOut) return;
+
+    setIsLoggingOut(true);
+
+    try {
+      const { error } = await authClient.signOut();
+
+      if (error) {
+        toast.error("Logout failed");
+        return;
+      }
+
+      setProfile(false);
+      setMenu(false);
+
+      toast.success("Logged out successfully");
+
+      window.location.assign("/");
+    } catch {
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setIsLoggingOut(false);
+    }
+  }
 
   const navLinks = links.map((link) => {
     const active = isActive(link.href);
@@ -47,12 +113,13 @@ export default function Navbar() {
         key={link.href}
         href={link.href}
         onClick={() => setMenu(false)}
+        aria-current={active ? "page" : undefined}
         className={`
-          rounded-full px-4 py-2 text-sm font-medium
+          relative rounded-full px-4 py-2.5 text-sm font-medium
           transition-all duration-300
           ${
             active
-              ? "bg-primary/10 text-primary"
+              ? "bg-primary/10 text-primary shadow-sm"
               : "text-foreground/70 hover:bg-primary/10 hover:text-primary"
           }
         `}
@@ -62,49 +129,33 @@ export default function Navbar() {
     );
   });
 
-  async function logout() {
-    const { error } = await authClient.signOut();
-
-    if (error) {
-      toast.error("Logout failed");
-      return;
-    }
-
-    setProfile(false);
-    setMenu(false);
-
-    toast.success("Logged out");
-
-    router.push("/");
-    router.refresh();
-  }
-
   return (
-    <>
-      {/* Main Glass Navbar */}
-      <header
+    <header className="sticky top-0 z-50 w-full">
+      {/* Main glass navbar */}
+      <nav
+        aria-label="Main navigation"
         className="
-          sticky top-0 z-50 w-full
-          bg-white/25 dark:bg-[#07140F]/35
-          backdrop-blur-[40px]
+          relative
+          bg-white/65
+          backdrop-blur-[32px]
           backdrop-saturate-[180%]
-          shadow-[0_8px_32px_rgba(0,0,0,0.07)]
-          supports-[backdrop-filter]:bg-white/20
-          dark:supports-[backdrop-filter]:bg-[#07140F]/25
+          shadow-[0_8px_32px_rgba(20,50,30,0.07)]
+          dark:bg-[#0B1911]/75
+          dark:shadow-[0_8px_32px_rgba(0,0,0,0.18)]
         "
       >
-        <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo */}
           <div className="shrink-0">
             <Logo />
           </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden items-center gap-2 md:flex">{navLinks}</div>
+          {/* Desktop navigation */}
+          <div className="hidden items-center gap-1 md:flex">{navLinks}</div>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-3">
-            {/* Theme Toggle */}
+          {/* Right actions */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* Theme toggle */}
             <button
               type="button"
               onClick={toggleTheme}
@@ -114,28 +165,32 @@ export default function Navbar() {
               className="
                 flex h-10 w-10 items-center justify-center
                 rounded-full
-                border border-border/40
-                bg-card/40 text-foreground
+                border border-border/50
+                bg-card/50 text-foreground
                 backdrop-blur-xl
                 transition-all duration-300
-                hover:scale-105 hover:border-primary/40
-                hover:bg-primary/10 hover:text-primary
+                hover:-translate-y-0.5
+                hover:border-primary/40
+                hover:bg-primary/10
+                hover:text-primary
+                focus-visible:outline-none
+                focus-visible:ring-2
+                focus-visible:ring-primary
               "
             >
-              {theme === "light" ? <Sun size={19} /> : <Moon size={19} />}
+              {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
             </button>
 
-            {/* Login & Register */}
+            {/* Login and Register */}
             {!isPending && !user && (
-              <div className="hidden items-center gap-3 sm:flex">
+              <div className="hidden items-center gap-2 sm:flex">
                 <Link
                   href="/login"
                   className="
-                    rounded-full px-4 py-2
-                    text-sm font-medium
-                    text-foreground/70
-                    transition-colors
-                    hover:text-primary
+                    rounded-full px-4 py-2.5
+                    text-sm font-medium text-foreground/75
+                    transition-colors duration-300
+                    hover:bg-primary/10 hover:text-primary
                   "
                 >
                   Login
@@ -144,34 +199,41 @@ export default function Navbar() {
                 <Link
                   href="/register"
                   className="
-                    rounded-full bg-primary px-6 py-2.5
+                    inline-flex items-center gap-2
+                    rounded-full bg-primary
+                    px-5 py-2.5
                     text-sm font-semibold
                     text-primary-foreground
-                    shadow-md shadow-primary/10
+                    shadow-md shadow-primary/15
                     transition-all duration-300
                     hover:-translate-y-0.5
                     hover:shadow-lg hover:shadow-primary/20
                   "
                 >
-                  Register
+                  <Leaf size={15} />
+                  Get Started
                 </Link>
               </div>
             )}
 
-            {/* User Profile */}
+            {/* Desktop profile */}
             {!isPending && user && (
-              <div className="relative hidden sm:block">
+              <div ref={profileRef} className="relative hidden sm:block">
                 <button
                   type="button"
-                  onClick={() => setProfile(!profile)}
+                  onClick={() => setProfile((previous) => !previous)}
                   aria-expanded={profile}
+                  aria-haspopup="menu"
                   aria-label="Open profile menu"
                   className="
                     flex items-center gap-2
-                    rounded-full border border-border/40
-                    bg-card/40 p-1.5 pr-3
+                    rounded-full
+                    border border-border/50
+                    bg-card/50
+                    p-1.5 pr-3
+                    text-foreground
                     backdrop-blur-xl
-                    transition-all
+                    transition-all duration-300
                     hover:border-primary/40
                     hover:bg-primary/5
                   "
@@ -188,17 +250,23 @@ export default function Navbar() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={user.image}
-                        alt={user.name}
+                        alt={user.name || "User"}
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      user.name.charAt(0).toUpperCase()
+                      user.name?.charAt(0).toUpperCase() || (
+                        <UserRound size={17} />
+                      )
                     )}
+                  </span>
+
+                  <span className="hidden max-w-[100px] truncate text-sm font-medium lg:block">
+                    {user.name}
                   </span>
 
                   <ChevronDown
                     size={15}
-                    className={`transition-transform ${
+                    className={`transition-transform duration-300 ${
                       profile ? "rotate-180" : ""
                     }`}
                   />
@@ -206,45 +274,52 @@ export default function Navbar() {
 
                 {profile && (
                   <div
+                    role="menu"
                     className="
-                      absolute right-0 top-full mt-3 w-60
+                      absolute right-0 top-full mt-3 w-64
+                      origin-top-right
+                      animate-in fade-in zoom-in-95 slide-in-from-top-2
                       rounded-2xl
-                      border border-border/40
-                      bg-white/75 dark:bg-[#0B1D14]/85
-                      p-3 shadow-2xl shadow-black/10
-                      backdrop-blur-[40px]
+                      border border-border/50
+                      bg-white/90 p-3
+                      shadow-2xl shadow-black/10
+                      backdrop-blur-[32px]
                       backdrop-saturate-200
-                      animate-in fade-in slide-in-from-top-2 duration-200
+                      duration-200
+                      dark:bg-[#102218]/95
                     "
                   >
-                    <div className="border-b border-border/40 px-3 pb-3">
+                    <div className="border-b border-border/50 px-3 pb-3">
                       <p className="truncate text-sm font-semibold text-foreground">
                         {user.name}
                       </p>
 
-                      <p className="truncate text-xs text-muted-foreground">
+                      <p className="mt-1 truncate text-xs text-muted-foreground">
                         {user.email}
                       </p>
 
-                      <span
-                        className="
-                          mt-2 inline-block rounded-full
-                          bg-primary/10 px-2.5 py-1
-                          text-xs font-medium capitalize text-primary
-                        "
-                      >
-                        {user.role}
-                      </span>
+                      {user.role && (
+                        <span
+                          className="
+                            mt-3 inline-flex rounded-full
+                            bg-primary/10 px-3 py-1
+                            text-xs font-medium capitalize text-primary
+                          "
+                        >
+                          {user.role}
+                        </span>
+                      )}
                     </div>
 
                     <Link
                       href="/dashboard"
+                      role="menuitem"
                       onClick={() => setProfile(false)}
                       className="
                         mt-2 flex items-center gap-3
                         rounded-xl px-3 py-2.5
-                        text-sm text-foreground/70
-                        transition-colors
+                        text-sm text-foreground/75
+                        transition-colors duration-200
                         hover:bg-primary/10 hover:text-primary
                       "
                     >
@@ -254,124 +329,184 @@ export default function Navbar() {
 
                     <button
                       type="button"
+                      role="menuitem"
+                      disabled={isLoggingOut}
                       onClick={logout}
                       className="
                         flex w-full items-center gap-3
                         rounded-xl px-3 py-2.5
                         text-sm text-red-500
-                        transition-colors hover:bg-red-500/10
+                        transition-colors duration-200
+                        hover:bg-red-500/10
+                        disabled:cursor-not-allowed
+                        disabled:opacity-50
                       "
                     >
                       <LogOut size={17} />
-                      Logout
+                      {isLoggingOut ? "Logging out..." : "Logout"}
                     </button>
                   </div>
                 )}
               </div>
             )}
 
-            {/* Mobile Menu Button */}
+            {/* Mobile menu button */}
             <button
               type="button"
-              onClick={() => setMenu(!menu)}
-              aria-label={menu ? "Close menu" : "Open menu"}
+              onClick={() => setMenu((previous) => !previous)}
+              aria-label={
+                menu ? "Close navigation menu" : "Open navigation menu"
+              }
               aria-expanded={menu}
+              aria-controls="mobile-navigation"
               className="
                 flex h-10 w-10 items-center justify-center
-                rounded-full border border-border/40
-                bg-card/40 text-foreground
+                rounded-full
+                border border-border/50
+                bg-card/50 text-foreground
                 backdrop-blur-xl
-                transition-all
+                transition-all duration-300
                 hover:bg-primary/10 hover:text-primary
+                focus-visible:outline-none
+                focus-visible:ring-2
+                focus-visible:ring-primary
                 md:hidden
               "
             >
               {menu ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
-        </nav>
+        </div>
 
-        {/* Mobile Glass Menu */}
-        {menu && (
-          <div
-            className="
-              absolute left-0 top-full w-full
-              bg-white/55 dark:bg-[#07140F]/70
-              px-4 pb-5 pt-4
-              shadow-[0_16px_40px_rgba(0,0,0,0.10)]
-              backdrop-blur-[40px]
-              backdrop-saturate-200
-              md:hidden
-            "
-          >
-            <div className="flex flex-col gap-2">
-              {navLinks}
+        {/* Mobile navigation */}
+        <div
+          id="mobile-navigation"
+          aria-hidden={!menu}
+          className={`
+            absolute left-0 top-full w-full
+            origin-top
+            border-t border-white/10
+            bg-white/85
+            px-4
+            shadow-[0_20px_40px_rgba(20,50,30,0.10)]
+            backdrop-blur-[32px]
+            backdrop-saturate-[180%]
+            transition-all duration-300
+            dark:bg-[#0B1911]/95
+            md:hidden
+            ${
+              menu
+                ? "visible translate-y-0 opacity-100"
+                : "invisible -translate-y-2 opacity-0 pointer-events-none"
+            }
+          `}
+        >
+          <div className="mx-auto max-w-7xl py-5">
+            <div className="flex flex-col gap-2">{navLinks}</div>
 
-              {!isPending && !user && (
-                <div className="mt-3 grid grid-cols-2 gap-3 pt-4">
-                  <Link
-                    href="/login"
-                    onClick={() => setMenu(false)}
+            {/* Mobile authentication actions */}
+            {!isPending && !user && (
+              <div className="mt-5 grid grid-cols-2 gap-3 border-t border-border/40 pt-5">
+                <Link
+                  href="/login"
+                  onClick={() => setMenu(false)}
+                  className="
+                    rounded-full border border-border/60
+                    bg-card/50 py-3 text-center
+                    text-sm font-semibold text-foreground
+                    transition-colors
+                    hover:bg-primary/10
+                  "
+                >
+                  Login
+                </Link>
+
+                <Link
+                  href="/register"
+                  onClick={() => setMenu(false)}
+                  className="
+                    rounded-full bg-primary py-3
+                    text-center text-sm font-semibold
+                    text-primary-foreground
+                    transition-all hover:opacity-90
+                  "
+                >
+                  Get Started
+                </Link>
+              </div>
+            )}
+
+            {/* Mobile user account */}
+            {!isPending && user && (
+              <div className="mt-5 border-t border-border/40 pt-5">
+                <div className="mb-3 flex items-center gap-3 px-2">
+                  <span
                     className="
-                      rounded-full border border-border/50
-                      bg-card/40 py-2.5 text-center
-                      text-sm font-medium text-foreground
-                      transition-colors hover:bg-primary/10
-                    "
-                  >
-                    Login
-                  </Link>
-
-                  <Link
-                    href="/register"
-                    onClick={() => setMenu(false)}
-                    className="
-                      rounded-full bg-primary py-2.5
-                      text-center text-sm font-semibold
+                      flex h-11 w-11 shrink-0 items-center justify-center
+                      overflow-hidden rounded-full
+                      bg-primary text-base font-bold
                       text-primary-foreground
                     "
                   >
-                    Register
-                  </Link>
+                    {user.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={user.image}
+                        alt={user.name || "User"}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      user.name?.charAt(0).toUpperCase() || (
+                        <UserRound size={19} />
+                      )
+                    )}
+                  </span>
+
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-foreground">
+                      {user.name}
+                    </p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {user.email}
+                    </p>
+                  </div>
                 </div>
-              )}
 
-              {!isPending && user && (
-                <div className="mt-3 space-y-2 pt-4">
-                  <p className="px-4 text-sm font-semibold">{user.name}</p>
+                <Link
+                  href="/dashboard"
+                  onClick={() => setMenu(false)}
+                  className="
+                    flex items-center gap-3 rounded-xl
+                    px-3 py-3 text-sm font-medium
+                    text-foreground/80
+                    transition-colors
+                    hover:bg-primary/10 hover:text-primary
+                  "
+                >
+                  <LayoutDashboard size={18} />
+                  Dashboard
+                </Link>
 
-                  <Link
-                    href="/dashboard"
-                    onClick={() => setMenu(false)}
-                    className="
-                      flex items-center gap-2 rounded-xl
-                      px-4 py-2.5 text-sm
-                      transition-colors hover:bg-primary/10
-                    "
-                  >
-                    <LayoutDashboard size={17} />
-                    Dashboard
-                  </Link>
-
-                  <button
-                    type="button"
-                    onClick={logout}
-                    className="
-                      flex w-full items-center gap-2
-                      rounded-xl px-4 py-2.5
-                      text-sm text-red-500
-                      hover:bg-red-500/10
-                    "
-                  >
-                    <LogOut size={17} />
-                    Logout
-                  </button>
-                </div>
-              )}
-            </div>
+                <button
+                  type="button"
+                  disabled={isLoggingOut}
+                  onClick={logout}
+                  className="
+                    flex w-full items-center gap-3 rounded-xl
+                    px-3 py-3 text-sm font-medium
+                    text-red-500
+                    transition-colors hover:bg-red-500/10
+                    disabled:opacity-50
+                  "
+                >
+                  <LogOut size={18} />
+                  {isLoggingOut ? "Logging out..." : "Logout"}
+                </button>
+              </div>
+            )}
           </div>
-        )}
-      </header>
-    </>
+        </div>
+      </nav>
+    </header>
   );
 }

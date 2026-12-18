@@ -1,6 +1,6 @@
 "use client";
 import { Suspense, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
@@ -8,7 +8,6 @@ import { authClient } from "@/lib/auth-client";
 const input = "w-full rounded-lg border border-gray-300 px-3 py-2";
 
 function LoginForm() {
-  const router = useRouter();
   const target = useSearchParams().get("redirect") ?? "";
   const next = /^\/(?![\/\\])/.test(target) ? target : "/dashboard";
   const [loading, setLoading] = useState(false);
@@ -25,7 +24,7 @@ function LoginForm() {
     setLoading(false);
     if (error) return toast.error(error.message || "Login failed");
     toast.success("Logged in");
-    router.push(next);
+    window.location.assign(next);
   }
 
   async function handleGoogle() {
