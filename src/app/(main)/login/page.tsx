@@ -27,9 +27,9 @@ function LoginForm() {
       email: String(form.get("email")),
       password: String(form.get("password")),
     });
-    setLoading(false);
+
     if (error) return toast.error(error.message || "Login failed");
-    toast.success("Logged in");
+
     window.location.replace(next);
   }
 

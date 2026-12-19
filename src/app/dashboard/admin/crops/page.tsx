@@ -3,16 +3,40 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { api } from "@/lib/api";
-
+import Image from "next/image";
 type Crop = {
-  _id: string; name: string; category: string; image: string;
-  season: string; description: string; isActive: boolean;
+  _id: string;
+  name: string;
+  category: string;
+  image: string;
+  season: string;
+  description: string;
+  isActive: boolean;
 };
 
-const categories = ["Fruit", "Vegetable", "Rice & Grain", "Fish", "Honey & Dairy", "Spice"];
+const categories = [
+  "Fruit",
+  "Vegetable",
+  "Rice & Grain",
+  "Fish",
+  "Honey & Dairy",
+  "Spice",
+];
 const field = "w-full rounded-md border bg-background px-3 py-2 text-sm";
 
 export default function CropsPage() {
@@ -29,14 +53,19 @@ export default function CropsPage() {
           setCrops([]);
           toast.error(e.message);
         }),
-    []
+    [],
   );
 
   useEffect(() => {
     load();
   }, [load]);
 
-  async function run(path: string, method: string, message: string, body?: object) {
+  async function run(
+    path: string,
+    method: string,
+    message: string,
+    body?: object,
+  ) {
     setBusy(true);
     try {
       await api(path, { method, body: body && JSON.stringify(body) });
@@ -87,26 +116,60 @@ export default function CropsPage() {
                 <TableRow key={c._id}>
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={c.image} alt={c.name} className="h-10 w-10 shrink-0 rounded-md object-cover" />
+                      <Image
+                        src={c.image}
+                        alt={c.name}
+                        width={40}
+                        height={40}
+                        className="h-10 w-10 shrink-0 rounded-md object-cover"
+                      />
                       <span className="font-medium">{c.name}</span>
                     </div>
                   </TableCell>
-                  <TableCell className="hidden md:table-cell">{c.category}</TableCell>
-                  <TableCell className="hidden lg:table-cell">{c.season}</TableCell>
+                  <TableCell className="hidden md:table-cell">
+                    {c.category}
+                  </TableCell>
+                  <TableCell className="hidden lg:table-cell">
+                    {c.season}
+                  </TableCell>
                   <TableCell>
-                    <span className={`rounded-full px-2 py-1 text-xs ${c.isActive ? "bg-green-100 text-green-800" : "bg-gray-200 text-gray-700"}`}>
+                    <span
+                      className={`rounded-full px-2 py-1 text-xs ${c.isActive ? "bg-green-100 text-green-800" : "bg-gray-200 text-gray-700"}`}
+                    >
                       {c.isActive ? "Active" : "Inactive"}
                     </span>
                   </TableCell>
                   <TableCell>
                     <div className="flex flex-wrap gap-2">
-                      <Button size="sm" variant="outline" onClick={() => setForm(c)}>Edit</Button>
-                      <Button size="sm" variant="outline" disabled={busy}
-                        onClick={() => run(`/api/crops/${c._id}`, "PATCH", "Status updated", { isActive: !c.isActive })}>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setForm(c)}
+                      >
+                        Edit
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={busy}
+                        onClick={() =>
+                          run(
+                            `/api/crops/${c._id}`,
+                            "PATCH",
+                            "Status updated",
+                            { isActive: !c.isActive },
+                          )
+                        }
+                      >
                         {c.isActive ? "Deactivate" : "Activate"}
                       </Button>
-                      <Button size="sm" variant="destructive" onClick={() => setToDelete(c)}>Delete</Button>
+                      <Button
+                        size="sm"
+                        variant="destructive"
+                        onClick={() => setToDelete(c)}
+                      >
+                        Delete
+                      </Button>
                     </div>
                   </TableCell>
                 </TableRow>
@@ -122,14 +185,42 @@ export default function CropsPage() {
             <DialogTitle>{form?._id ? "Edit crop" : "Add crop"}</DialogTitle>
           </DialogHeader>
           <form onSubmit={save} className="space-y-3">
-            <Input name="name" placeholder="Crop name" defaultValue={form?.name} required />
-            <select name="category" defaultValue={form?.category ?? categories[0]} className={field}>
-              {categories.map((c) => <option key={c}>{c}</option>)}
+            <Input
+              name="name"
+              placeholder="Crop name"
+              defaultValue={form?.name}
+              required
+            />
+            <select
+              name="category"
+              defaultValue={form?.category ?? categories[0]}
+              className={field}
+            >
+              {categories.map((c) => (
+                <option key={c}>{c}</option>
+              ))}
             </select>
-            <Input name="image" type="url" placeholder="Image URL" defaultValue={form?.image} required />
-            <Input name="season" placeholder="Season, e.g. May to July" defaultValue={form?.season} required />
-            <textarea name="description" placeholder="Short description" rows={3}
-              defaultValue={form?.description} required className={field} />
+            <Input
+              name="image"
+              type="url"
+              placeholder="Image URL"
+              defaultValue={form?.image}
+              required
+            />
+            <Input
+              name="season"
+              placeholder="Season, e.g. May to July"
+              defaultValue={form?.season}
+              required
+            />
+            <textarea
+              name="description"
+              placeholder="Short description"
+              rows={3}
+              defaultValue={form?.description}
+              required
+              className={field}
+            />
             <Button type="submit" disabled={busy} className="w-full">
               {busy ? "Saving..." : "Save crop"}
             </Button>
@@ -142,14 +233,25 @@ export default function CropsPage() {
           <DialogHeader>
             <DialogTitle>Delete {toDelete?.name}?</DialogTitle>
           </DialogHeader>
-          <p className="text-sm text-muted-foreground">This cannot be undone.</p>
+          <p className="text-sm text-muted-foreground">
+            This cannot be undone.
+          </p>
           <div className="flex justify-end gap-2">
-            <Button variant="outline" onClick={() => setToDelete(null)}>Cancel</Button>
-            <Button variant="destructive" disabled={busy}
+            <Button variant="outline" onClick={() => setToDelete(null)}>
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              disabled={busy}
               onClick={async () => {
-                await run(`/api/crops/${toDelete!._id}`, "DELETE", "Crop deleted");
+                await run(
+                  `/api/crops/${toDelete!._id}`,
+                  "DELETE",
+                  "Crop deleted",
+                );
                 setToDelete(null);
-              }}>
+              }}
+            >
               Delete
             </Button>
           </div>

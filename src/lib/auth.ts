@@ -3,14 +3,16 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { jwt } from "better-auth/plugins";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { MongoClient } from "mongodb";
-import { attachDatabasePool } from "@vercel/functions";
 
 const uri = process.env.MONGODB_URI;
 if (!uri) {
   throw new Error("MONGODB_URI is not defined in environment variables");
 }
 
-// Reuse MongoClient across serverless invocations / hot reloads
+// Reuse one MongoClient across hot reloads and warm serverless invocations.
+// Do NOT use attachDatabasePool here: it closes the pool when the function
+// goes idle, and Better Auth would keep using the closed client
+// (MongoTopologyClosedError).
 const globalForMongo = globalThis as typeof globalThis & {
   __krishihaatMongoClient?: MongoClient;
 };
@@ -19,12 +21,10 @@ const client =
   globalForMongo.__krishihaatMongoClient ??
   new MongoClient(uri, {
     serverSelectionTimeoutMS: 8000,
+    maxPoolSize: 10,
   });
 
-if (!globalForMongo.__krishihaatMongoClient) {
-  globalForMongo.__krishihaatMongoClient = client;
-  attachDatabasePool(client);
-}
+globalForMongo.__krishihaatMongoClient = client;
 
 const baseURL = process.env.BETTER_AUTH_URL?.replace(/\/+$/, "");
 const trustedOrigins = Array.from(
@@ -49,7 +49,7 @@ export const auth = betterAuth({
   session: {
     cookieCache: {
       enabled: true,
-      maxAge: 5 * 24* 60 * 60,
+      maxAge: 5 * 24 * 60 * 60,
     },
   },
   ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET

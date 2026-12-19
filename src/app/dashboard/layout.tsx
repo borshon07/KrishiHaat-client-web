@@ -1,13 +1,21 @@
-import { redirect } from "next/navigation";
 import DashboardShell from "@/components/dashboard/DashboardShell";
-import { requireUser } from "@/lib/session";
+import { getSession } from "@/lib/session";
+import DashboardLayoutClientGuard from "./DashboardLayoutClientGuard";
 
 export const dynamic = "force-dynamic";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const user = await requireUser();
-  if (!user) redirect("/login");
+  const session = await getSession();
+  const user = session?.user;
+
+  if (!user) {
+    return <DashboardLayoutClientGuard>{children}</DashboardLayoutClientGuard>;
+  }
 
   const { name, role, image } = user;
-  return <DashboardShell user={{ name, image, role: role ?? "user" }}>{children}</DashboardShell>;
+  return (
+    <DashboardShell user={{ name, image, role: role ?? "user" }}>
+      {children}
+    </DashboardShell>
+  );
 }
