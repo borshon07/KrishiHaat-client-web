@@ -8,7 +8,7 @@ export const getSession = cache(async () => {
     const requestHeaders = await headers();
     return await auth.api.getSession({ headers: requestHeaders });
   } catch (error) {
-    console.error("Session check failed:", error);
+    console.error("[session] getSession error:", error);
     return null;
   }
 });
