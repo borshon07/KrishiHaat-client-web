@@ -1,16 +1,64 @@
-import { redirect } from "next/navigation";
-import { getSession } from "@/lib/session";
-import DashboardClientFallback from "./DashboardClientFallback";
+"use client";
 
-export const dynamic = "force-dynamic";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
 
-export default async function DashboardIndexPage() {
-  const session = await getSession();
-  const role = session?.user?.role;
+type SessionUser = {
+  role?: string | null;
+};
 
-  if (role === "admin") redirect("/dashboard/admin");
-  if (role === "operator") redirect("/dashboard/operator");
-  if (role === "user") redirect("/dashboard/user");
+export default function DashboardEntryPage() {
+  const router = useRouter();
+  const [statusText, setStatusText] = useState("Checking session...");
 
-  return <DashboardClientFallback />;
+  useEffect(() => {
+    let active = true;
+
+    async function resolveRoute() {
+      try {
+        const res = await authClient.getSession();
+        if (!active) return;
+
+        if (res?.error) {
+          setStatusText("Session check failed, redirecting...");
+          router.replace("/login?redirect=%2Fdashboard");
+          return;
+        }
+
+        const user = res?.data?.user as SessionUser | undefined;
+        if (!user) {
+          setStatusText("Redirecting to login...");
+          router.replace("/login?redirect=%2Fdashboard");
+          return;
+        }
+
+        const target =
+          user.role === "admin"
+            ? "/dashboard/admin"
+            : user.role === "operator"
+              ? "/dashboard/operator"
+              : "/dashboard/user";
+
+        router.replace(target);
+        router.refresh();
+      } catch {
+        if (!active) return;
+        setStatusText("Redirecting to login...");
+        router.replace("/login?redirect=%2Fdashboard");
+      }
+    }
+
+    resolveRoute();
+
+    return () => {
+      active = false;
+    };
+  }, [router]);
+
+  return (
+    <div className="flex min-h-[60vh] items-center justify-center text-sm text-gray-500">
+      {statusText}
+    </div>
+  );
 }
