@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
+import { blockEnterOnTouch } from "@/lib/touch";
 
 const input = "w-full rounded-lg border border-gray-300 px-3 py-2";
 
@@ -62,6 +63,7 @@ function LoginForm() {
   return (
     <form
       onSubmit={handleSubmit}
+      onKeyDown={blockEnterOnTouch}
       className="mx-auto my-10 max-w-md space-y-4 p-4"
     >
       <h1 className="text-3xl font-bold text-green-700">Login</h1>
@@ -70,6 +72,7 @@ function LoginForm() {
         type="email"
         inputMode="email"
         autoComplete="email"
+        enterKeyHint="next"
         autoCapitalize="none"
         autoCorrect="off"
         spellCheck={false}
@@ -83,6 +86,7 @@ function LoginForm() {
           name="password"
           type={showPassword ? "text" : "password"}
           autoComplete="current-password"
+          enterKeyHint="done"
           placeholder="Password"
           required
           className={`${input} pr-10`}

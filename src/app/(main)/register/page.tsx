@@ -4,6 +4,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { districts } from "@/lib/districts";
+import { blockEnterOnTouch } from "@/lib/touch";
 
 const input = "w-full rounded-lg border border-gray-300 px-3 py-2";
 
@@ -47,6 +48,7 @@ export default function RegisterPage() {
   return (
     <form
       onSubmit={handleSubmit}
+      onKeyDown={blockEnterOnTouch}
       className="mx-auto my-10 max-w-md space-y-4 p-4"
     >
       <h1 className="text-3xl font-bold text-green-700">Create account</h1>
