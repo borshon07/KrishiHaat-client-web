@@ -9,11 +9,12 @@ const input = "w-full rounded-lg border border-gray-300 px-3 py-2";
 
 function LoginForm() {
   const rawTarget = useSearchParams().get("redirect") ?? "";
+  const cleaned = rawTarget.replace(/^\/login(?=\/|$)/, "");
   const isSafePath =
-    /^\/(?![\/\\])/.test(rawTarget) &&
-    !rawTarget.startsWith("/login") &&
-    !rawTarget.startsWith("/register");
-  const next = isSafePath ? rawTarget : "/dashboard";
+    /^\/(?![\/\\])/.test(cleaned) &&
+    !cleaned.startsWith("/login") &&
+    !cleaned.startsWith("/register");
+  const next = isSafePath ? cleaned : "/dashboard";
 
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -43,9 +44,18 @@ function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto my-10 max-w-md space-y-4 p-4">
+    <form
+      onSubmit={handleSubmit}
+      className="mx-auto my-10 max-w-md space-y-4 p-4"
+    >
       <h1 className="text-3xl font-bold text-green-700">Login</h1>
-      <input name="email" type="email" placeholder="Email" required className={input} />
+      <input
+        name="email"
+        type="email"
+        placeholder="Email"
+        required
+        className={input}
+      />
 
       <div className="relative">
         <input
@@ -61,7 +71,11 @@ function LoginForm() {
           aria-label={showPassword ? "Hide password" : "Show password"}
           className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
         >
-          {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          {showPassword ? (
+            <EyeOff className="h-4 w-4" />
+          ) : (
+            <Eye className="h-4 w-4" />
+          )}
         </button>
       </div>
 
