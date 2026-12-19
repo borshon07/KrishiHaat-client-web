@@ -3,8 +3,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Home,
   LayoutDashboard,
+  Leaf,
   Menu,
   Package,
   PlusCircle,
@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import Image from "next/image";
+import Logo from "@/components/shared/Logo";
 
 const menus = {
   user: [
@@ -76,7 +77,7 @@ export default function DashboardShell({
             href="/"
             className="flex items-center gap-2 font-bold text-green-700 dark:text-green-400"
           >
-            <Sprout size={22} /> <span className={label}>KrishiHaat</span>
+            <Leaf size={22} /> <span className={label}>KrishiHaat</span>
           </Link>
           <button
             onClick={() => setOpen(false)}
@@ -105,47 +106,58 @@ export default function DashboardShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between gap-3 border-b px-4 py-3">
-          <div>
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b bg-background/95 px-4 py-3 backdrop-blur">
+          <div className="flex min-w-0 items-center gap-2">
             <button
               onClick={() => setOpen(true)}
-              className="md:hidden"
+              className="-ml-2 rounded-lg p-2 hover:bg-muted md:hidden"
               aria-label="Open menu"
             >
               <Menu />
             </button>
             <button
               onClick={() => setCollapsed(!collapsed)}
-              className="hidden md:block"
+              className="-ml-2 hidden rounded-lg p-2 hover:bg-muted md:block"
               aria-label="Toggle sidebar"
             >
               <Menu />
             </button>
+            <div className="md:hidden">
+              <Logo />
+            </div>
           </div>
-          <div className="flex min-w-0 items-center gap-3">
-            <Link href="/" aria-label="Home">
-              <Home size={20} />
-            </Link>
-            <div className="min-w-0 text-right">
+          <Link
+            href="/dashboard/profile"
+            aria-label="Open my profile"
+            title="My profile"
+            className="group flex min-w-0 items-center gap-3 rounded-full p-1 transition-colors hover:bg-muted"
+          >
+            <div className="hidden min-w-0 text-right min-[420px]:block">
               <p className="truncate text-sm font-semibold">{current.name}</p>
               <p className="text-xs capitalize text-muted-foreground">
                 {user.role}
               </p>
             </div>
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-green-700 text-white">
+            <div
+              className={`flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-green-700 text-white ring-2 ring-offset-2 ring-offset-background transition-shadow group-hover:ring-emerald ${
+                pathname === "/dashboard/profile"
+                  ? "ring-emerald"
+                  : "ring-transparent"
+              }`}
+            >
               {current.image ? (
                 <Image
                   src={current.image}
                   alt={current.name}
-                  width={40}
-                  height={40}
-                  className="h-10 w-10 shrink-0 rounded-md object-cover"
+                  width={36}
+                  height={36}
+                  className="h-full w-full object-cover"
                 />
               ) : (
                 current.name.charAt(0).toUpperCase()
               )}
             </div>
-          </div>
+          </Link>
         </header>
         <main className="flex-1 p-4 md:p-6">{children}</main>
       </div>
