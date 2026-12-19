@@ -3,8 +3,15 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "./auth";
 
-const getSession = cache(async () => auth.api.getSession({ headers: await headers() }));
-
+const getSession = cache(async () => {
+  const requestHeaders = await headers();
+  try {
+    return await auth.api.getSession({ headers: requestHeaders });
+  } catch {
+    
+    return await auth.api.getSession({ headers: requestHeaders });
+  }
+});
 export async function requireUser() {
   const session = await getSession();
   if (!session) redirect("/login");
