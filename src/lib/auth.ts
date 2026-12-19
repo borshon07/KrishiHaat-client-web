@@ -3,18 +3,65 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { jwt } from "better-auth/plugins";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { MongoClient } from "mongodb";
+import { attachDatabasePool } from "@vercel/functions";
 
-const client = new MongoClient(process.env.MONGODB_URI!);
+const uri = process.env.MONGODB_URI;
+if (!uri) {
+  throw new Error("MONGODB_URI is not defined in environment variables");
+}
+
+// Reuse MongoClient across serverless invocations / hot reloads
+const globalForMongo = globalThis as typeof globalThis & {
+  __krishihaatMongoClient?: MongoClient;
+};
+
+const client =
+  globalForMongo.__krishihaatMongoClient ??
+  new MongoClient(uri, {
+    serverSelectionTimeoutMS: 8000,
+  });
+
+if (!globalForMongo.__krishihaatMongoClient) {
+  globalForMongo.__krishihaatMongoClient = client;
+  attachDatabasePool(client);
+}
+
+const baseURL = process.env.BETTER_AUTH_URL?.replace(/\/+$/, "");
+const trustedOrigins = Array.from(
+  new Set(
+    [
+      "https://krishi-haat-web.vercel.app",
+      "http://localhost:3000",
+      baseURL,
+    ].filter(Boolean) as string[]
+  )
+);
 
 export const auth = betterAuth({
+  baseURL,
+  secret: process.env.BETTER_AUTH_SECRET,
+  trustedOrigins,
   database: mongodbAdapter(client.db(), { client }),
-  emailAndPassword: { enabled: true, minPasswordLength: 6 },
-  socialProviders: {
-    google: {
-      clientId: process.env.GOOGLE_CLIENT_ID!,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+  emailAndPassword: {
+    enabled: true,
+    minPasswordLength: 6,
+  },
+  session: {
+    cookieCache: {
+      enabled: true,
+      maxAge: 5 * 60,
     },
   },
+  ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+    ? {
+        socialProviders: {
+          google: {
+            clientId: process.env.GOOGLE_CLIENT_ID,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+          },
+        },
+      }
+    : {}),
   user: {
     additionalFields: {
       role: { type: "string", defaultValue: "user" },
@@ -30,15 +77,22 @@ export const auth = betterAuth({
       const fail = (message: string) => {
         throw new APIError("BAD_REQUEST", { message });
       };
-      if (ctx.path === "/update-user" && ctx.body?.role !== undefined) {
+
+      const body = ctx.body as Record<string, unknown> | undefined;
+
+      if (ctx.path === "/update-user" && body?.role !== undefined) {
         fail("Role cannot be changed");
       }
+
       if (ctx.path === "/sign-up/email") {
-        const { password = "", role, farmName } = ctx.body;
+        const password = typeof body?.password === "string" ? body.password : "";
+        const role = typeof body?.role === "string" ? body.role : "user";
+        const farmName = typeof body?.farmName === "string" ? body.farmName : "";
+
         if (!/[A-Z]/.test(password) || !/[a-z]/.test(password)) {
           fail("Password needs an uppercase and a lowercase letter");
         }
-        if (role === "operator" && !farmName?.trim()) {
+        if (role === "operator" && !farmName.trim()) {
           fail("Farm / Group name is required");
         }
       }
@@ -48,7 +102,10 @@ export const auth = betterAuth({
     user: {
       create: {
         before: async (user) => ({
-          data: { ...user, role: user.role === "operator" ? "operator" : "user" },
+          data: {
+            ...user,
+            role: user.role === "operator" ? "operator" : "user",
+          },
         }),
       },
     },

@@ -1,7 +1,11 @@
+import { redirect } from "next/navigation";
 import DashboardShell from "@/components/dashboard/DashboardShell";
 import { requireUser } from "@/lib/session";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const { name, role, image } = await requireUser();
+  const user = await requireUser();
+  if (!user) redirect("/login");
+
+  const { name, role, image } = user;
   return <DashboardShell user={{ name, image, role: role ?? "user" }}>{children}</DashboardShell>;
 }
