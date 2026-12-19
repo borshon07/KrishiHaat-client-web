@@ -39,7 +39,9 @@ export default function RegisterPage() {
     if (res.error)
       return toast.error(res.error.message || "Registration failed");
     toast.success("Account created");
-    window.location.assign("/dashboard");
+    
+    /// eslint-disable-next-line @next/next/no-location-assign-relative-destination 
+    window.location.replace("/dashboard");
   }
 
   return (
