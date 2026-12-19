@@ -1,12 +1,16 @@
 import { redirect } from "next/navigation";
-import { requireUser } from "@/lib/session";
+import { getSession } from "@/lib/session";
+import DashboardClientFallback from "./DashboardClientFallback";
 
 export const dynamic = "force-dynamic";
 
 export default async function DashboardIndexPage() {
-  const user = await requireUser();
+  const session = await getSession();
+  const role = session?.user?.role;
 
-  if (user.role === "admin") redirect("/dashboard/admin");
-  if (user.role === "operator") redirect("/dashboard/operator");
-  redirect("/dashboard/user");
+  if (role === "admin") redirect("/dashboard/admin");
+  if (role === "operator") redirect("/dashboard/operator");
+  if (role === "user") redirect("/dashboard/user");
+
+  return <DashboardClientFallback />;
 }
