@@ -11,8 +11,7 @@ if (!uri) {
 
 // Reuse one MongoClient across hot reloads and warm serverless invocations.
 // Do NOT use attachDatabasePool here: it closes the pool when the function
-// goes idle, and Better Auth would keep using the closed client
-// (MongoTopologyClosedError).
+// goes idle, and Better Auth would keep using the closed client.
 const globalForMongo = globalThis as typeof globalThis & {
   __krishihaatMongoClient?: MongoClient;
 };
@@ -20,11 +19,33 @@ const globalForMongo = globalThis as typeof globalThis & {
 const client =
   globalForMongo.__krishihaatMongoClient ??
   new MongoClient(uri, {
-    serverSelectionTimeoutMS: 8000,
+    serverSelectionTimeoutMS: 10000,
+    connectTimeoutMS: 10000,
     maxPoolSize: 10,
   });
 
 globalForMongo.__krishihaatMongoClient = client;
+
+/**
+ * Self-healing connection.
+ *
+ * If the very first connection attempt fails (cold start, short Atlas or
+ * network hiccup), the MongoDB driver keeps a CLOSED topology on the client and
+ * every later query fails with "MongoTopologyClosedError: Topology is closed"
+ * until the serverless instance is recycled.
+ *
+ * client.connect() does nothing when the client is already connected, and builds
+ * a fresh topology when it is not. Calling it before every auth request makes
+ * the client recover on its own, so one bad connection can never lock users out.
+ */
+async function ensureConnected() {
+  try {
+    await client.connect();
+  } catch {
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    await client.connect();
+  }
+}
 
 const baseURL = process.env.BETTER_AUTH_URL?.replace(/\/+$/, "");
 const trustedOrigins = Array.from(
@@ -74,6 +95,8 @@ export const auth = betterAuth({
   },
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
+      await ensureConnected();
+
       const fail = (message: string) => {
         throw new APIError("BAD_REQUEST", { message });
       };
