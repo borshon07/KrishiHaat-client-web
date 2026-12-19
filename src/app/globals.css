@@ -3,7 +3,8 @@
 @import "shadcn/tailwind.css";
 
 /* =========================================
-   KRISHIHAAT — PREMIUM DESIGN SYSTEM
+   KRISHIHAAT DESIGN SYSTEM
+   Forest green + mango gold on cream paper.
    Tailwind CSS v4 + shadcn/ui
 ========================================= */
 
@@ -22,10 +23,11 @@
   --leaf: #A5C96B;
   --sage: #E5EEDF;
   --cream: #F6F5EF;
+  --mango: #B7791F;
 
   /* Base */
   --background: #F6F5EF;
-  --foreground: #202923;
+  --foreground: #1C2620;
 
   /* Primary */
   --primary: #173F2A;
@@ -41,18 +43,18 @@
 
   /* Surfaces */
   --card: #FFFFFF;
-  --card-foreground: #202923;
+  --card-foreground: #1C2620;
 
   --popover: #FFFFFF;
-  --popover-foreground: #202923;
+  --popover-foreground: #1C2620;
 
   /* Muted */
   --muted: #ECEFE8;
-  --muted-foreground: #69766C;
+  --muted-foreground: #5F6D63;
 
   /* UI */
-  --border: #E1E7DD;
-  --input: #DCE4D9;
+  --border: #DDE4D9;
+  --input: #D5DED1;
   --ring: #218C55;
 
   --destructive: #DC4848;
@@ -67,26 +69,26 @@
 
   /* Sidebar */
   --sidebar: #FFFFFF;
-  --sidebar-foreground: #202923;
+  --sidebar-foreground: #1C2620;
   --sidebar-primary: #173F2A;
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: #E5EEDF;
   --sidebar-accent-foreground: #173F2A;
-  --sidebar-border: #E1E7DD;
+  --sidebar-border: #DDE4D9;
   --sidebar-ring: #218C55;
 
   /* Shadows */
   --kh-shadow-soft:
-    0 2px 8px rgba(23, 63, 42, 0.04),
-    0 8px 24px rgba(23, 63, 42, 0.05);
+    0 1px 2px rgba(23, 63, 42, 0.04),
+    0 6px 20px rgba(23, 63, 42, 0.05);
 
   --kh-shadow-card:
     0 4px 16px rgba(23, 63, 42, 0.05),
     0 12px 32px rgba(23, 63, 42, 0.06);
 
   --kh-shadow-elevated:
-    0 12px 32px rgba(23, 63, 42, 0.08),
-    0 24px 60px rgba(23, 63, 42, 0.06);
+    0 12px 32px rgba(23, 63, 42, 0.10),
+    0 24px 60px rgba(23, 63, 42, 0.08);
 
   /* Radius */
   --radius: 0.75rem;
@@ -94,6 +96,8 @@
 
 /* =========================================
    2. DARK THEME
+   Cards are clearly lighter than the page,
+   borders are visible and text has strong contrast.
 ========================================= */
 
 .dark,
@@ -102,75 +106,76 @@
 
   /* Brand */
   --forest: #0A2116;
-  --emerald: #36A66B;
-  --leaf: #83CB8E;
-  --sage: #263E2D;
-  --cream: #E8F0E9;
+  --emerald: #3FB373;
+  --leaf: #8FD09A;
+  --sage: #223A2A;
+  --cream: #EAF2EA;
+  --mango: #E3B14F;
 
   /* Base */
-  --background: #101A14;
-  --foreground: #E8F0E9;
+  --background: #0E1711;
+  --foreground: #EAF2EA;
 
   /* Primary */
-  --primary: #55B77B;
-  --primary-foreground: #0B1B11;
+  --primary: #5CC48A;
+  --primary-foreground: #06140C;
 
   /* Secondary */
-  --secondary: #1B3024;
-  --secondary-foreground: #D0E8D5;
+  --secondary: #1A2B21;
+  --secondary-foreground: #D5EBDA;
 
   /* Accent */
-  --accent: #243B2B;
-  --accent-foreground: #83CB8E;
+  --accent: #1F3A29;
+  --accent-foreground: #9BE0B2;
 
   /* Surfaces */
-  --card: #18251C;
-  --card-foreground: #E8F0E9;
+  --card: #16231A;
+  --card-foreground: #EAF2EA;
 
-  --popover: #1C2D22;
-  --popover-foreground: #E8F0E9;
+  --popover: #1B2A20;
+  --popover-foreground: #EAF2EA;
 
   /* Muted */
-  --muted: #202F25;
-  --muted-foreground: #A2B3A5;
+  --muted: #1B2A20;
+  --muted-foreground: #A9BBAD;
 
   /* UI */
-  --border: #2B4032;
-  --input: #344A3A;
-  --ring: #55B77B;
+  --border: #2A4132;
+  --input: #35503E;
+  --ring: #5CC48A;
 
   --destructive: #F06464;
   --destructive-foreground: #FFFFFF;
 
   /* Charts */
-  --chart-1: #55B77B;
+  --chart-1: #5CC48A;
   --chart-2: #A5C96B;
   --chart-3: #7DAF8A;
-  --chart-4: #D7A84B;
+  --chart-4: #E3B14F;
   --chart-5: #8C9D91;
 
   /* Sidebar */
-  --sidebar: #142019;
-  --sidebar-foreground: #E8F0E9;
-  --sidebar-primary: #55B77B;
-  --sidebar-primary-foreground: #0B1B11;
-  --sidebar-accent: #243B2B;
-  --sidebar-accent-foreground: #83CB8E;
-  --sidebar-border: #2B4032;
-  --sidebar-ring: #55B77B;
+  --sidebar: #121E16;
+  --sidebar-foreground: #EAF2EA;
+  --sidebar-primary: #5CC48A;
+  --sidebar-primary-foreground: #06140C;
+  --sidebar-accent: #1F3A29;
+  --sidebar-accent-foreground: #9BE0B2;
+  --sidebar-border: #2A4132;
+  --sidebar-ring: #5CC48A;
 
   /* Shadows */
-  --shadow-soft:
-    0 2px 8px rgba(0, 0, 0, 0.12),
-    0 8px 24px rgba(0, 0, 0, 0.15);
+  --kh-shadow-soft:
+    0 1px 2px rgba(0, 0, 0, 0.30),
+    0 8px 24px rgba(0, 0, 0, 0.25);
 
-  --shadow-card:
-    0 4px 16px rgba(0, 0, 0, 0.18),
-    0 12px 32px rgba(0, 0, 0, 0.20);
+  --kh-shadow-card:
+    0 4px 16px rgba(0, 0, 0, 0.30),
+    0 12px 32px rgba(0, 0, 0, 0.30);
 
-  --shadow-elevated:
-    0 12px 32px rgba(0, 0, 0, 0.24),
-    0 24px 60px rgba(0, 0, 0, 0.28);
+  --kh-shadow-elevated:
+    0 12px 32px rgba(0, 0, 0, 0.40),
+    0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
 /* =========================================
@@ -178,6 +183,7 @@
 ========================================= */
 
 @theme inline {
+  /* Base */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -212,6 +218,7 @@
   --color-leaf: var(--leaf);
   --color-sage: var(--sage);
   --color-cream: var(--cream);
+  --color-mango: var(--mango);
 
   /* Typography */
   --font-sans: var(--font-geist-sans);
@@ -226,10 +233,10 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Shadows */
-  --shadow-soft: var(--shadow-soft);
-  --shadow-card: var(--shadow-card);
-  --shadow-elevated: var(--shadow-elevated);
+  /* Shadows: use as shadow-soft, shadow-card, shadow-elevated */
+  --shadow-soft: var(--kh-shadow-soft);
+  --shadow-card: var(--kh-shadow-card);
+  --shadow-elevated: var(--kh-shadow-elevated);
 
   /* Sidebar */
   --color-sidebar: var(--sidebar);
@@ -279,6 +286,24 @@
       color 250ms ease;
 
     @apply bg-background text-foreground;
+  }
+
+  /* Soft green glow at the top of dark pages */
+  .dark body,
+  [data-theme="dark"] body {
+    background-image: radial-gradient(
+      60rem 28rem at 50% -8rem,
+      rgba(92, 196, 138, 0.09),
+      transparent
+    );
+    background-repeat: no-repeat;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
   }
 
   button,
