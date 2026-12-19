@@ -38,12 +38,11 @@ const crops = [
 ];
 
 const stats = [
-  { value: 120, suffix: "+", label: "Verified farmer groups" },
-  { value: 64, suffix: "", label: "Districts covered" },
-  { value: 18500, suffix: " kg", label: "Pre-ordered this season" },
-  { value: 0, suffix: "", label: "Middlemen in between" },
+  { value: 120, suffix: "+", unit: "", label: "Verified farmer groups" },
+  { value: 64, suffix: "", unit: "", label: "Districts covered" },
+  { value: 18500, suffix: "", unit: "kg", label: "Pre-ordered this season" },
+  { value: 0, suffix: "", unit: "", label: "Middlemen in between" },
 ];
-
 /* ---------- animation variants ---------- */
 
 const stagger: Variants = {
@@ -84,11 +83,23 @@ function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
     return () => controls.stop();
   }, [inView, to, reduce]);
 
-  const shown = reduce ? to : n;
+  const finalText = `${to.toLocaleString("en-US")}${suffix}`;
+  const shownText = `${(reduce ? to : n).toLocaleString("en-US")}${suffix}`;
+
+  // An invisible copy of the FINAL value reserves the width, so the layout
+  // never changes size while the number counts up (no page jump on phones).
   return (
-    <span ref={ref}>
-      {shown.toLocaleString("en-US")}
-      {suffix}
+    <span
+      ref={ref}
+      className="relative inline-block whitespace-nowrap tabular-nums"
+    >
+      <span aria-hidden="true" className="invisible">
+        {finalText}
+      </span>
+      <span aria-hidden="true" className="absolute inset-0 text-center">
+        {shownText}
+      </span>
+      <span className="sr-only">{finalText}</span>
     </span>
   );
 }
@@ -303,9 +314,6 @@ function HarvestCard() {
 /* ---------- main hero ---------- */
 
 export default function Hero() {
-  const reduce = useReducedMotion();
-  const loop = [...crops, ...crops];
-
   return (
     <section className="relative isolate overflow-hidden bg-[#FAF9F4] text-[#173F2A] dark:bg-background dark:text-[#F4F0E8]">
       {/* background */}
@@ -449,39 +457,51 @@ export default function Hero() {
           {stats.map((s) => (
             <div
               key={s.label}
-              className="flex flex-col px-5 py-6 text-center sm:py-7"
+              className="flex flex-col px-3 py-6 text-center sm:px-5 sm:py-7"
             >
               <dt className="order-2 mt-1 text-xs text-[#657568] dark:text-[#B3C1B5] sm:text-sm">
                 {s.label}
               </dt>
-              <dd className="text-3xl font-bold tracking-tight text-[#1D6038] dark:text-[#A5C96B] sm:text-4xl">
+              <dd className="text-[1.75rem] leading-none font-bold tracking-tight whitespace-nowrap text-[#1D6038] dark:text-[#A5C96B] sm:text-4xl">
                 <CountUp to={s.value} suffix={s.suffix} />
+                {s.unit && (
+                  <span className="ml-1 text-base font-semibold sm:text-xl">
+                    {s.unit}
+                  </span>
+                )}
               </dd>
             </div>
           ))}
         </motion.dl>
       </div>
 
-      {/* crop ribbon */}
+      {/* crop ribbon: pure CSS loop. Two identical groups, each item has its own
+          right padding (no flex gap), so shifting by -50% repeats seamlessly. */}
       <div className="border-y border-[#DCE8D9] bg-[#173F2A] py-3.5 dark:border-white/10 dark:bg-[#0F1D14]">
-        <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-          <motion.div
-            animate={reduce ? undefined : { x: ["0%", "-50%"] }}
-            transition={{ duration: 32, repeat: Infinity, ease: "linear" }}
-            className="flex w-max items-center gap-10 whitespace-nowrap"
-          >
-            {loop.map((c, i) => (
-              <span
-                key={`${c}-${i}`}
-                className="flex items-center gap-10 text-sm font-medium text-[#E4EFE0]"
+        <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] motion-reduce:[mask-image:none]">
+          <div className="kh-marquee flex w-max motion-reduce:w-full motion-reduce:justify-center">
+            {[0, 1].map((group) => (
+              <ul
+                key={group}
+                aria-hidden={group === 1}
+                className={`flex shrink-0 items-center motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-2 ${
+                  group === 1 ? "motion-reduce:hidden" : ""
+                }`}
               >
-                {c}
-                <span aria-hidden="true" className="text-[#A5C96B]">
-                  ✦
-                </span>
-              </span>
+                {crops.map((c) => (
+                  <li
+                    key={c}
+                    className="flex items-center pr-10 text-sm font-medium whitespace-nowrap text-[#E4EFE0]"
+                  >
+                    {c}
+                    <span aria-hidden="true" className="ml-10 text-[#A5C96B]">
+                      ✦
+                    </span>
+                  </li>
+                ))}
+              </ul>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -379,22 +379,27 @@ export default function Navbar() {
             </button>
           </div>
         </div>
+      </nav>
 
-        {/* Mobile navigation */}
-        <div
-          id="mobile-navigation"
-          aria-hidden={!menu}
-          className={`
+      {/* Mobile navigation.
+          It must sit OUTSIDE the <nav>: <nav> already has a backdrop blur, and a
+          nested backdrop-filter cannot see the page behind it, so the menu stayed
+          see-through. It is also almost opaque so the text is always readable. */}
+      <div
+        id="mobile-navigation"
+        aria-hidden={!menu}
+        className={`
             absolute left-0 top-full w-full
             origin-top
-            border-t border-white/10
-            bg-white/85
+            max-h-[calc(100dvh-72px)] overflow-y-auto
+            border-t border-border/40
+            bg-white/97
             px-4
-            shadow-[0_20px_40px_rgba(20,50,30,0.10)]
-            backdrop-blur-[32px]
+            shadow-[0_20px_40px_rgba(20,50,30,0.12)]
+            backdrop-blur-2xl
             backdrop-saturate-[180%]
             transition-all duration-300
-            dark:bg-[#0B1911]/95
+            dark:bg-[#0B1911]/98
             md:hidden
             ${
               menu
@@ -402,114 +407,113 @@ export default function Navbar() {
                 : "invisible -translate-y-2 opacity-0 pointer-events-none"
             }
           `}
-        >
-          <div className="mx-auto max-w-7xl py-5">
-            <div className="flex flex-col gap-2">{navLinks}</div>
+      >
+        <div className="mx-auto max-w-7xl py-5">
+          <div className="flex flex-col gap-2">{navLinks}</div>
 
-            {/* Mobile authentication actions */}
-            {!isPending && !user && (
-              <div className="mt-5 grid grid-cols-2 gap-3 border-t border-border/40 pt-5">
-                <Link
-                  href="/login"
-                  onClick={() => setMenu(false)}
-                  className="
+          {/* Mobile authentication actions */}
+          {!isPending && !user && (
+            <div className="mt-5 grid grid-cols-2 gap-3 border-t border-border/40 pt-5">
+              <Link
+                href="/login"
+                onClick={() => setMenu(false)}
+                className="
                     rounded-full border border-border/60
                     bg-card/50 py-3 text-center
                     text-sm font-semibold text-foreground
                     transition-colors
                     hover:bg-primary/10
                   "
-                >
-                  Login
-                </Link>
+              >
+                Login
+              </Link>
 
-                <Link
-                  href="/register"
-                  onClick={() => setMenu(false)}
-                  className="
+              <Link
+                href="/register"
+                onClick={() => setMenu(false)}
+                className="
                     rounded-full bg-primary py-3
                     text-center text-sm font-semibold
                     text-primary-foreground
                     transition-all hover:opacity-90
                   "
-                >
-                  Get Started
-                </Link>
-              </div>
-            )}
+              >
+                Get Started
+              </Link>
+            </div>
+          )}
 
-            {/* Mobile user account */}
-            {!isPending && user && (
-              <div className="mt-5 border-t border-border/40 pt-5">
-                <div className="mb-3 flex items-center gap-3 px-2">
-                  <span
-                    className="
+          {/* Mobile user account */}
+          {!isPending && user && (
+            <div className="mt-5 border-t border-border/40 pt-5">
+              <div className="mb-3 flex items-center gap-3 px-2">
+                <span
+                  className="
                       flex h-11 w-11 shrink-0 items-center justify-center
                       overflow-hidden rounded-full
                       bg-primary text-base font-bold
                       text-primary-foreground
                     "
-                  >
-                    {user.image ? (
-                      <Image
-                        src={user.image}
-                        alt={user.name || "User"}
-                        width={40}
-                        height={40}
-                        className="h-10 w-10 shrink-0 rounded-md object-cover"
-                      />
-                    ) : (
-                      user.name?.charAt(0).toUpperCase() || (
-                        <UserRound size={19} />
-                      )
-                    )}
-                  </span>
+                >
+                  {user.image ? (
+                    <Image
+                      src={user.image}
+                      alt={user.name || "User"}
+                      width={40}
+                      height={40}
+                      className="h-10 w-10 shrink-0 rounded-md object-cover"
+                    />
+                  ) : (
+                    user.name?.charAt(0).toUpperCase() || (
+                      <UserRound size={19} />
+                    )
+                  )}
+                </span>
 
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-foreground">
-                      {user.name}
-                    </p>
-                    <p className="truncate text-xs text-muted-foreground">
-                      {user.email}
-                    </p>
-                  </div>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-foreground">
+                    {user.name}
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {user.email}
+                  </p>
                 </div>
+              </div>
 
-                <Link
-                  href="/dashboard"
-                  onClick={() => setMenu(false)}
-                  className="
+              <Link
+                href="/dashboard"
+                onClick={() => setMenu(false)}
+                className="
                     flex items-center gap-3 rounded-xl
                     px-3 py-3 text-sm font-medium
                     text-foreground/80
                     transition-colors
                     hover:bg-primary/10 hover:text-primary
                   "
-                >
-                  <LayoutDashboard size={18} />
-                  Dashboard
-                </Link>
+              >
+                <LayoutDashboard size={18} />
+                Dashboard
+              </Link>
 
-                <button
-                  type="button"
-                  disabled={isLoggingOut}
-                  onClick={logout}
-                  className="
+              <button
+                type="button"
+                disabled={isLoggingOut}
+                onClick={logout}
+                className="
                     flex w-full items-center gap-3 rounded-xl
                     px-3 py-3 text-sm font-medium
                     text-red-500
                     transition-colors hover:bg-red-500/10
                     disabled:opacity-50
                   "
-                >
-                  <LogOut size={18} />
-                  {isLoggingOut ? "Logging out..." : "Logout"}
-                </button>
-              </div>
-            )}
-          </div>
+              >
+                <LogOut size={18} />
+                {isLoggingOut ? "Logging out..." : "Logout"}
+              </button>
+            </div>
+          )}
         </div>
-      </nav>
+      </div>
     </header>
   );
 }

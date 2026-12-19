@@ -21,26 +21,42 @@ function LoginForm() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (loading) return;
     const form = new FormData(e.currentTarget);
     setLoading(true);
-    const { error } = await authClient.signIn.email({
-      email: String(form.get("email")),
-      password: String(form.get("password")),
-    });
+    try {
+      const { error } = await authClient.signIn.email({
+        email: String(form.get("email")).trim(),
+        password: String(form.get("password")),
+      });
 
-    if (error) return toast.error(error.message || "Login failed");
+      if (error) {
+        toast.error(error.message || "Login failed");
+        setLoading(false); // let the user try again
+        return;
+      }
 
-    window.location.replace(next);
+      window.location.replace(next);
+    } catch {
+      toast.error("Something went wrong. Please try again.");
+      setLoading(false);
+    }
   }
 
   async function handleGoogle() {
+    if (loading) return;
     setLoading(true);
-    const { error } = await authClient.signIn.social({
-      provider: "google",
-      callbackURL: next,
-    });
-    setLoading(false);
-    if (error) toast.error(error.message || "Google login failed");
+    try {
+      const { error } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: next,
+      });
+      if (error) toast.error(error.message || "Google login failed");
+    } catch {
+      toast.error("Google login failed");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -52,6 +68,11 @@ function LoginForm() {
       <input
         name="email"
         type="email"
+        inputMode="email"
+        autoComplete="email"
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
         placeholder="Email"
         required
         className={input}
@@ -61,6 +82,7 @@ function LoginForm() {
         <input
           name="password"
           type={showPassword ? "text" : "password"}
+          autoComplete="current-password"
           placeholder="Password"
           required
           className={`${input} pr-10`}
@@ -80,6 +102,7 @@ function LoginForm() {
       </div>
 
       <button
+        type="submit"
         disabled={loading}
         className="w-full rounded-lg bg-green-700 py-2 text-white disabled:opacity-60"
       >
