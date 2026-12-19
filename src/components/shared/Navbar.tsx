@@ -136,11 +136,11 @@ export default function Navbar() {
         aria-label="Main navigation"
         className="
           relative
-          bg-white/65
+          bg-white/80
           backdrop-blur-[32px]
           backdrop-saturate-[180%]
           shadow-[0_8px_32px_rgba(20,50,30,0.07)]
-          dark:bg-[#0B1911]/75
+          dark:bg-[#0E1711]/92
           dark:shadow-[0_8px_32px_rgba(0,0,0,0.18)]
         "
       >

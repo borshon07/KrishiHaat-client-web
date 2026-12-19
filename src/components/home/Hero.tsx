@@ -13,7 +13,7 @@ import {
 
 export default function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#FAF9F4] text-[#173F2A] dark:bg-[#101A14] dark:text-[#F4F0E8]">
+    <section className="relative isolate overflow-hidden bg-[#FAF9F4] text-[#173F2A] dark:bg-background dark:text-[#F4F0E8]">
       {/* Background decoration */}
       <div
         aria-hidden="true"
