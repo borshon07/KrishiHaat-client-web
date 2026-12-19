@@ -8,8 +8,13 @@ import { authClient } from "@/lib/auth-client";
 const input = "w-full rounded-lg border border-gray-300 px-3 py-2";
 
 function LoginForm() {
-  const target = useSearchParams().get("redirect") ?? "";
-  const next = /^\/(?![\/\\])/.test(target) ? target : "/dashboard";
+  const rawTarget = useSearchParams().get("redirect") ?? "";
+  const isSafePath =
+    /^\/(?![\/\\])/.test(rawTarget) &&
+    !rawTarget.startsWith("/login") &&
+    !rawTarget.startsWith("/register");
+  const next = isSafePath ? rawTarget : "/dashboard";
+
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -24,11 +29,16 @@ function LoginForm() {
     setLoading(false);
     if (error) return toast.error(error.message || "Login failed");
     toast.success("Logged in");
-    window.location.assign(next);
+    window.location.replace(next);
   }
 
   async function handleGoogle() {
-    const { error } = await authClient.signIn.social({ provider: "google", callbackURL: next });
+    setLoading(true);
+    const { error } = await authClient.signIn.social({
+      provider: "google",
+      callbackURL: next,
+    });
+    setLoading(false);
     if (error) toast.error(error.message || "Google login failed");
   }
 
@@ -55,10 +65,18 @@ function LoginForm() {
         </button>
       </div>
 
-      <button disabled={loading} className="w-full rounded-lg bg-green-700 py-2 text-white disabled:opacity-60">
+      <button
+        disabled={loading}
+        className="w-full rounded-lg bg-green-700 py-2 text-white disabled:opacity-60"
+      >
         {loading ? "Please wait..." : "Login"}
       </button>
-      <button type="button" onClick={handleGoogle} className="w-full rounded-lg border border-gray-300 py-2">
+      <button
+        type="button"
+        disabled={loading}
+        onClick={handleGoogle}
+        className="w-full rounded-lg border border-gray-300 py-2 disabled:opacity-60"
+      >
         Continue with Google
       </button>
     </form>

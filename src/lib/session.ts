@@ -4,12 +4,18 @@ import { redirect } from "next/navigation";
 import { auth } from "./auth";
 
 const getSession = cache(async () => {
+  const requestHeaders = await headers();
   try {
-    const requestHeaders = await headers();
     return await auth.api.getSession({ headers: requestHeaders });
-  } catch (error) {
-    console.error("Session error:", error);
-    return null;
+  } catch (err) {
+    console.error("Session check failed (attempt 1):", err);
+    await new Promise((r) => setTimeout(r, 150));
+    try {
+      return await auth.api.getSession({ headers: requestHeaders });
+    } catch (err2) {
+      console.error("Session check failed (attempt 2):", err2);
+      return null;
+    }
   }
 });
 
