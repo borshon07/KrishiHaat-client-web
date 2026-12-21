@@ -52,14 +52,27 @@ const selectClass =
   "h-9 w-full appearance-none rounded-lg border border-input bg-transparent pl-9 pr-3 text-sm outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30 [&>option]:bg-background [&>option]:text-foreground";
 
 async function uploadPhoto(file: File) {
+  const key = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
+  if (!key) {
+    throw new Error(
+      "Photo upload is not set up. Add NEXT_PUBLIC_IMGBB_API_KEY and redeploy.",
+    );
+  }
+
   const body = new FormData();
   body.append("image", file);
-  const res = await fetch(
-    `https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMGBB_API_KEY}`,
-    { method: "POST", body },
-  );
-  const json = await res.json();
-  if (!res.ok) throw new Error("Photo upload failed");
+  const res = await fetch(`https://api.imgbb.com/1/upload?key=${key}`, {
+    method: "POST",
+    body,
+  });
+  const json = await res.json().catch(() => null);
+
+  if (!res.ok || !json?.data?.url) {
+    const reason = json?.error?.message;
+    throw new Error(
+      reason ? `Photo upload failed: ${reason}` : "Photo upload failed",
+    );
+  }
   return json.data.url as string;
 }
 
@@ -181,7 +194,10 @@ function ProfileForm({ user }: { user: SessionUser }) {
   }, [preview]);
 
   const dirty =
-    photo !== null || (Object.keys(values) as (keyof Values)[]).some((k) => values[k] !== saved[k]);
+    photo !== null ||
+    (Object.keys(values) as (keyof Values)[]).some(
+      (k) => values[k] !== saved[k],
+    );
 
   function update(key: keyof Values) {
     return (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -279,7 +295,7 @@ function ProfileForm({ user }: { user: SessionUser }) {
       <Card className="gap-0 overflow-hidden py-0">
         <div className="h-32 bg-gradient-to-br from-primary via-primary/80 to-emerald-500/70" />
         <div className="px-5 pb-5 sm:px-6">
-          <div className="-mt-14 flex flex-col gap-4 sm:flex-row sm:items-end">
+          <div className="-mt-14 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
             <div className="relative size-28 shrink-0">
               <div className="relative size-28 overflow-hidden rounded-full bg-primary text-4xl font-semibold text-primary-foreground ring-4 ring-card">
                 {shownImage ? (
@@ -324,7 +340,7 @@ function ProfileForm({ user }: { user: SessionUser }) {
               />
             </div>
 
-            <div className="min-w-0 flex-1 space-y-1.5 sm:pb-1">
+            <div className="min-w-0 flex-1 space-y-1.5 sm:pt-16">
               <h1 className="truncate text-2xl font-bold tracking-tight">
                 {user.name}
               </h1>
