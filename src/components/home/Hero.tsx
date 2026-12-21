@@ -77,7 +77,12 @@ function CountUp({
   const [n, setN] = useState(0);
 
   useEffect(() => {
-    if (!inView || reduce) return;
+    if (!inView) return;
+
+    if (reduce) {
+      requestAnimationFrame(() => setN(to));
+      return;
+    }
 
     const controls = animate(0, to, {
       duration: 1.6,
@@ -89,7 +94,7 @@ function CountUp({
   }, [inView, to, reduce]);
 
   const finalText = `${to.toLocaleString("en-US")}${suffix}`;
-  const shownText = `${(reduce ? to : n).toLocaleString("en-US")}${suffix}`;
+  const shownText = `${n.toLocaleString("en-US")}${suffix}`;
 
   return (
     <span
@@ -164,10 +169,9 @@ export default function Hero() {
       {/* Hero content */}
 
       <div className="mx-auto flex min-h-[680px] max-w-7xl items-end px-5 pt-32 pb-20 sm:min-h-[720px] sm:px-8 sm:pb-24 lg:min-h-[calc(100svh-4.5rem)] lg:px-10 lg:pb-28">
-
         <motion.div
           variants={stagger}
-          initial="hidden"
+          initial={reduce ? false : "hidden"}
           animate="show"
           className="w-full max-w-4xl text-left"
         >
@@ -178,7 +182,7 @@ export default function Hero() {
             className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-semibold tracking-wide text-white shadow-lg backdrop-blur-xl sm:text-sm"
           >
             <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#A5C96B] opacity-75" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#A5C96B] opacity-75 motion-reduce:animate-none" />
               <span className="relative inline-flex size-2 rounded-full bg-[#A5C96B]" />
             </span>
 
@@ -265,10 +269,10 @@ export default function Hero() {
 
       <div className="mx-auto max-w-7xl px-4 pt-2 pb-12 sm:px-6 lg:px-10 lg:pb-14">
         <motion.dl
-          initial={{ opacity: 0, y: 20 }}
+          initial={reduce ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: reduce ? 0 : 0.6 }}
           className="grid grid-cols-2 divide-x divide-y divide-white/15 overflow-hidden rounded-3xl border border-white/15 bg-[#10291A]/75 shadow-2xl shadow-black/10 backdrop-blur-xl lg:grid-cols-4 lg:divide-y-0"
         >
           {stats.map((s) => (

@@ -116,7 +116,7 @@ export default function Navbar() {
         onClick={() => setMenu(false)}
         aria-current={active ? "page" : undefined}
         className={`
-          relative rounded-full px-4 py-2.5 text-sm font-medium
+          relative rounded-full px-4 py-2.5 text-sm font-semibold
           transition-all duration-300
           ${
             active
@@ -137,15 +137,15 @@ export default function Navbar() {
         aria-label="Main navigation"
         className="
           relative
-          bg-white/80
-          backdrop-blur-[32px]
+          bg-white/40
+          backdrop-blur-[35px]
           backdrop-saturate-[180%]
           shadow-[0_8px_32px_rgba(20,50,30,0.07)]
           dark:bg-[#0E1711]/92
           dark:shadow-[0_8px_32px_rgba(0,0,0,0.18)]
         "
       >
-        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-[58px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo */}
           <div className="shrink-0">
             <Logo />
@@ -391,7 +391,7 @@ export default function Navbar() {
         className={`
             absolute left-0 top-full w-full
             origin-top
-            max-h-[calc(100dvh-72px)] overflow-y-auto
+            max-h-[calc(100dvh-58px)] overflow-y-auto
             border-t border-border/40
             bg-white/97
             px-4
