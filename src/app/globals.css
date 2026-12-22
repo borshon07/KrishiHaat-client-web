@@ -436,3 +436,141 @@
   animation: kh-marquee 32s linear infinite;
   will-change: transform;
 }
+
+/* =========================================
+   8. RESPONSIVE FIXES
+========================================= */
+
+/* Prevent unwanted horizontal overflow */
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Prevent grid and flex children from overflowing */
+main,
+section,
+article,
+aside,
+header,
+footer,
+nav {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.flex > *,
+.grid > * {
+  min-width: 0;
+}
+
+/* Responsive media */
+img,
+video,
+iframe,
+svg {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+/* Prevent long text overflow */
+h1,
+h2,
+h3,
+h4,
+p,
+span,
+a {
+  overflow-wrap: break-word;
+}
+
+/* Form responsiveness */
+input,
+textarea,
+select,
+button {
+  max-width: 100%;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 4rem;
+  }
+
+  section {
+    scroll-margin-top: 4rem;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  html,
+  body {
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 6vw, 2.25rem);
+    line-height: 1.2;
+  }
+
+  p {
+    overflow-wrap: break-word;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    min-width: 0;
+  }
+
+  img {
+    max-width: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 380px) {
+  h1 {
+    font-size: clamp(1.8rem, 8vw, 2.3rem);
+  }
+}
+
+/* Landscape mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  html {
+    scroll-padding-top: 3.5rem;
+  }
+}

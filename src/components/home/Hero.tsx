@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -10,13 +9,7 @@ import {
   useReducedMotion,
   type Variants,
 } from "motion/react";
-import {
-  ArrowRight,
-  Leaf,
-  ShieldCheck,
-  Sprout,
-  Wallet,
-} from "lucide-react";
+import { ArrowRight, Leaf, ShieldCheck, Sprout, Wallet } from "lucide-react";
 
 /* ---------- sample content ---------- */
 
@@ -35,7 +28,12 @@ const stats = [
   { value: 6, suffix: "", unit: "", label: "Crop categories" },
   { value: 64, suffix: "", unit: "", label: "Districts you can deliver to" },
   { value: 0, suffix: "", unit: "", label: "Middlemen in between" },
-  { value: 100, suffix: "%", unit: "", label: "Totals calculated on our server" },
+  {
+    value: 100,
+    suffix: "%",
+    unit: "",
+    label: "Totals calculated on our server",
+  },
 ];
 
 /* ---------- animation variants ---------- */
@@ -64,13 +62,7 @@ const fadeUp: Variants = {
 
 /* ---------- count up ---------- */
 
-function CountUp({
-  to,
-  suffix = "",
-}: {
-  to: number;
-  suffix?: string;
-}) {
+function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const reduce = useReducedMotion();
@@ -78,10 +70,12 @@ function CountUp({
 
   useEffect(() => {
     if (!inView) return;
-
     if (reduce) {
-      requestAnimationFrame(() => setN(to));
-      return;
+      const frame = requestAnimationFrame(() => {
+        setN(to);
+      });
+
+      return () => cancelAnimationFrame(frame);
     }
 
     const controls = animate(0, to, {
@@ -105,10 +99,7 @@ function CountUp({
         {finalText}
       </span>
 
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 text-center"
-      >
+      <span aria-hidden="true" className="absolute inset-0 text-center">
         {shownText}
       </span>
 
@@ -149,14 +140,14 @@ export default function Hero() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#07180E]/95 via-[#10291A]/55 to-[#10291A]/20"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#07180E]/95 via-[#10291A]/65 to-[#10291A]/35 sm:via-[#10291A]/55 sm:to-[#10291A]/20"
       />
 
       {/* Additional left-side overlay */}
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#0B2115]/65 via-[#10291A]/25 to-transparent"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#0B2115]/75 via-[#10291A]/35 to-transparent sm:from-[#0B2115]/65 sm:via-[#10291A]/25"
       />
 
       {/* Subtle bottom vignette */}
@@ -168,7 +159,7 @@ export default function Hero() {
 
       {/* Hero content */}
 
-      <div className="mx-auto flex min-h-[680px] max-w-7xl items-end px-5 pt-32 pb-20 sm:min-h-[720px] sm:px-8 sm:pb-24 lg:min-h-[calc(100svh-4.5rem)] lg:px-10 lg:pb-28">
+      <div className="mx-auto flex min-h-0 max-w-7xl items-start px-4 pt-24 pb-12 sm:min-h-[680px] sm:items-end sm:px-8 sm:pt-32 sm:pb-20 lg:min-h-[calc(100svh-4.5rem)] lg:px-10 lg:pb-28">
         <motion.div
           variants={stagger}
           initial={reduce ? false : "hidden"}
@@ -179,13 +170,12 @@ export default function Hero() {
 
           <motion.div
             variants={fadeUp}
-            className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-semibold tracking-wide text-white shadow-lg backdrop-blur-xl sm:text-sm"
+            className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-semibold tracking-wide text-white shadow-lg backdrop-blur-xl sm:mb-7 sm:gap-2.5 sm:px-4 sm:text-sm"
           >
-            <span className="relative flex size-2">
+            <span className="relative flex size-2 shrink-0">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#A5C96B] opacity-75 motion-reduce:animate-none" />
               <span className="relative inline-flex size-2 rounded-full bg-[#A5C96B]" />
             </span>
-
             Mango season pre-orders are open
           </motion.div>
 
@@ -194,41 +184,35 @@ export default function Hero() {
           <motion.h1
             id="hero-heading"
             variants={fadeUp}
-            className="max-w-4xl text-4xl leading-[1.08] font-bold tracking-[-0.045em] text-white sm:text-5xl md:text-6xl xl:text-7xl"
+            className="max-w-4xl text-[clamp(2.1rem,8vw,3rem)] leading-[1.12] font-bold tracking-[-0.045em] text-white sm:text-5xl md:text-6xl xl:text-7xl"
           >
             Pre-order This Season’s
-            <br className="hidden sm:block" />
-
-            {" "}Harvest, Straight From
-
-            <span className="mt-1 block text-[#C5DF8B]">
-              the Farmer.
-            </span>
+            <br className="hidden sm:block" /> Harvest, Straight From
+            <span className="mt-1 block text-[#C5DF8B]">the Farmer.</span>
           </motion.h1>
 
           {/* Description */}
 
           <motion.p
             variants={fadeUp}
-            className="mt-7 max-w-2xl text-sm leading-7 font-normal text-white/85 sm:text-base sm:leading-8 lg:text-lg"
+            className="mt-5 max-w-2xl text-sm leading-7 font-normal text-white/85 sm:mt-7 sm:text-base sm:leading-8 lg:text-lg"
           >
-            Book fresh mangoes, rice, honey and more before harvest.
-            Support local farmers, enjoy fair prices, and know exactly
-            where your food comes from.
+            Book fresh mangoes, rice, honey and more before harvest. Support
+            local farmers, enjoy fair prices, and know exactly where your food
+            comes from.
           </motion.p>
 
           {/* CTA buttons */}
 
           <motion.div
             variants={fadeUp}
-            className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
+            className="mt-7 flex w-full flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row"
           >
             <Link
               href="/batches"
-              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#A5C96B] px-8 py-4 text-sm font-bold text-[#173F2A] shadow-xl shadow-black/15 transition-all duration-300 hover:-translate-y-1 hover:bg-[#B9D982] hover:shadow-2xl"
+              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#A5C96B] px-6 py-4 text-sm font-bold text-[#173F2A] shadow-xl shadow-black/15 transition-all duration-300 hover:-translate-y-1 hover:bg-[#B9D982] hover:shadow-2xl sm:w-auto sm:px-8"
             >
               Browse Harvests
-
               <ArrowRight
                 size={18}
                 className="transition-transform duration-300 group-hover:translate-x-1"
@@ -237,10 +221,9 @@ export default function Hero() {
 
             <Link
               href="/register"
-              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-white/45 bg-white/10 px-8 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white/20"
+              className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-white/45 bg-white/10 px-6 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white/20 sm:w-auto sm:px-8"
             >
               <Leaf size={17} />
-
               Sell Your Harvest
             </Link>
           </motion.div>
@@ -249,14 +232,11 @@ export default function Hero() {
 
           <motion.ul
             variants={fadeUp}
-            className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 text-xs font-medium text-white/80 sm:text-sm"
+            className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-4 text-xs font-medium text-white/80 sm:mt-10 sm:gap-x-7 sm:text-sm"
           >
             {trustItems.map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-center gap-2">
-                <Icon
-                  size={17}
-                  className="shrink-0 text-[#C5DF8B]"
-                />
+                <Icon size={17} className="shrink-0 text-[#C5DF8B]" />
 
                 {text}
               </li>
@@ -267,18 +247,18 @@ export default function Hero() {
 
       {/* Statistics */}
 
-      <div className="mx-auto max-w-7xl px-4 pt-2 pb-12 sm:px-6 lg:px-10 lg:pb-14">
+      <div className="mx-auto max-w-7xl px-4 pt-2 pb-10 sm:px-6 sm:pb-12 lg:px-10 lg:pb-14">
         <motion.dl
           initial={reduce ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: reduce ? 0 : 0.6 }}
-          className="grid grid-cols-2 divide-x divide-y divide-white/15 overflow-hidden rounded-3xl border border-white/15 bg-[#10291A]/75 shadow-2xl shadow-black/10 backdrop-blur-xl lg:grid-cols-4 lg:divide-y-0"
+          className="grid min-w-0 grid-cols-2 divide-x divide-y divide-white/15 overflow-hidden rounded-3xl border border-white/15 bg-[#10291A]/75 shadow-2xl shadow-black/10 backdrop-blur-xl lg:grid-cols-4 lg:divide-y-0"
         >
           {stats.map((s) => (
             <div
               key={s.label}
-              className="flex flex-col px-3 py-6 text-center sm:px-5 sm:py-8"
+              className="flex min-w-0 flex-col px-2 py-5 text-center sm:px-5 sm:py-8"
             >
               <dt className="order-2 mt-2 text-xs text-white/65 sm:text-sm">
                 {s.label}
@@ -318,10 +298,7 @@ export default function Hero() {
                   >
                     {crop}
 
-                    <span
-                      aria-hidden="true"
-                      className="ml-10 text-[#C5DF8B]"
-                    >
+                    <span aria-hidden="true" className="ml-10 text-[#C5DF8B]">
                       ✦
                     </span>
                   </li>
