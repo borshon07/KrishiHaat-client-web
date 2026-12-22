@@ -55,7 +55,11 @@ function SplitBar({
             initial={{ width: 0 }}
             whileInView={{ width: `${s.pct}%` }}
             viewport={{ once: true }}
-            transition={{ duration: 1, delay: delay + i * 0.15, ease: "easeOut" }}
+            transition={{
+              duration: 1,
+              delay: delay + i * 0.15,
+              ease: "easeOut",
+            }}
             className={`flex items-center justify-center overflow-hidden text-xs font-bold ${s.color}`}
           >
             ৳{s.pct}
@@ -111,7 +115,11 @@ export default function WhyFarmers() {
           </div>
 
           <div className="mt-8 space-y-7">
-            <SplitBar title="Traditional market" segments={traditional} delay={0.2} />
+            <SplitBar
+              title="Traditional market"
+              segments={traditional}
+              delay={0.2}
+            />
             <SplitBar title="With KrishiHaat" segments={direct} delay={0.6} />
           </div>
 
@@ -127,8 +135,8 @@ export default function WhyFarmers() {
           {reasons.map((r, i) => (
             <motion.div
               key={r.title}
-              initial={{ opacity: 0, x: 24 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.5, delay: i * 0.12 }}
               className="group flex gap-4 rounded-3xl border border-border bg-card p-6 shadow-[var(--kh-shadow-soft)] transition-all duration-300 hover:-translate-y-1 hover:border-[#27834C]"

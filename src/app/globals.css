@@ -1,10 +1,10 @@
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 /* =========================================
    KRISHIHAAT DESIGN SYSTEM
-   Forest green + mango gold on cream paper.
    Tailwind CSS v4 + shadcn/ui
 ========================================= */
 
@@ -17,7 +17,6 @@
 :root {
   color-scheme: light;
 
-  /* Brand */
   --forest: #173F2A;
   --emerald: #218C55;
   --leaf: #A5C96B;
@@ -25,34 +24,27 @@
   --cream: #F6F5EF;
   --mango: #B7791F;
 
-  /* Base */
   --background: #F6F5EF;
   --foreground: #1C2620;
 
-  /* Primary */
   --primary: #173F2A;
   --primary-foreground: #FFFFFF;
 
-  /* Secondary */
   --secondary: #E9EFE6;
   --secondary-foreground: #173F2A;
 
-  /* Accent */
   --accent: #E5EEDF;
   --accent-foreground: #173F2A;
 
-  /* Surfaces */
   --card: #FFFFFF;
   --card-foreground: #1C2620;
 
   --popover: #FFFFFF;
   --popover-foreground: #1C2620;
 
-  /* Muted */
   --muted: #ECEFE8;
   --muted-foreground: #5F6D63;
 
-  /* UI */
   --border: #DDE4D9;
   --input: #D5DED1;
   --ring: #218C55;
@@ -60,14 +52,12 @@
   --destructive: #DC4848;
   --destructive-foreground: #FFFFFF;
 
-  /* Charts */
   --chart-1: #218C55;
   --chart-2: #A5C96B;
   --chart-3: #547A5D;
   --chart-4: #D7A84B;
   --chart-5: #8B9A85;
 
-  /* Sidebar */
   --sidebar: #FFFFFF;
   --sidebar-foreground: #1C2620;
   --sidebar-primary: #173F2A;
@@ -77,7 +67,6 @@
   --sidebar-border: #DDE4D9;
   --sidebar-ring: #218C55;
 
-  /* Shadows */
   --kh-shadow-soft:
     0 1px 2px rgba(23, 63, 42, 0.04),
     0 6px 20px rgba(23, 63, 42, 0.05);
@@ -90,21 +79,17 @@
     0 12px 32px rgba(23, 63, 42, 0.10),
     0 24px 60px rgba(23, 63, 42, 0.08);
 
-  /* Radius */
   --radius: 0.75rem;
 }
 
 /* =========================================
    2. DARK THEME
-   Cards are clearly lighter than the page,
-   borders are visible and text has strong contrast.
 ========================================= */
 
 .dark,
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Brand */
   --forest: #0A2116;
   --emerald: #3FB373;
   --leaf: #8FD09A;
@@ -112,34 +97,27 @@
   --cream: #EAF2EA;
   --mango: #E3B14F;
 
-  /* Base */
   --background: #0E1711;
   --foreground: #EAF2EA;
 
-  /* Primary */
   --primary: #5CC48A;
   --primary-foreground: #06140C;
 
-  /* Secondary */
   --secondary: #1A2B21;
   --secondary-foreground: #D5EBDA;
 
-  /* Accent */
   --accent: #1F3A29;
   --accent-foreground: #9BE0B2;
 
-  /* Surfaces */
   --card: #16231A;
   --card-foreground: #EAF2EA;
 
   --popover: #1B2A20;
   --popover-foreground: #EAF2EA;
 
-  /* Muted */
   --muted: #1B2A20;
   --muted-foreground: #A9BBAD;
 
-  /* UI */
   --border: #2A4132;
   --input: #35503E;
   --ring: #5CC48A;
@@ -147,14 +125,12 @@
   --destructive: #F06464;
   --destructive-foreground: #FFFFFF;
 
-  /* Charts */
   --chart-1: #5CC48A;
   --chart-2: #A5C96B;
   --chart-3: #7DAF8A;
   --chart-4: #E3B14F;
   --chart-5: #8C9D91;
 
-  /* Sidebar */
   --sidebar: #121E16;
   --sidebar-foreground: #EAF2EA;
   --sidebar-primary: #5CC48A;
@@ -164,7 +140,6 @@
   --sidebar-border: #2A4132;
   --sidebar-ring: #5CC48A;
 
-  /* Shadows */
   --kh-shadow-soft:
     0 1px 2px rgba(0, 0, 0, 0.30),
     0 8px 24px rgba(0, 0, 0, 0.25);
@@ -183,7 +158,6 @@
 ========================================= */
 
 @theme inline {
-  /* Base */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -212,7 +186,6 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
 
-  /* Brand palette */
   --color-forest: var(--forest);
   --color-emerald: var(--emerald);
   --color-leaf: var(--leaf);
@@ -220,11 +193,9 @@
   --color-cream: var(--cream);
   --color-mango: var(--mango);
 
-  /* Typography */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  /* Radius */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -233,12 +204,10 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Shadows: use as shadow-soft, shadow-card, shadow-elevated */
   --shadow-soft: var(--kh-shadow-soft);
   --shadow-card: var(--kh-shadow-card);
   --shadow-elevated: var(--kh-shadow-elevated);
 
-  /* Sidebar */
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -248,7 +217,6 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Charts */
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -261,14 +229,17 @@
 ========================================= */
 
 @layer base {
-  * {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
     @apply border-border outline-ring/50;
   }
 
   html {
+    width: 100%;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
-    /* stop phones from silently enlarging text in landscape */
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
@@ -277,12 +248,10 @@
   }
 
   body {
-    /* never allow sideways scrolling; "clip" (unlike "hidden") keeps sticky working */
-    overflow-x: clip;
+    width: 100%;
     min-height: 100vh;
-    min-height: 100dvh; /* real visible height on phones (address bar aware) */
-    background-color: var(--background);
-    color: var(--foreground);
+    min-height: 100dvh;
+    margin: 0;
     font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
     font-feature-settings: "ss01" on;
     text-rendering: optimizeLegibility;
@@ -294,12 +263,13 @@
     @apply bg-background text-foreground;
   }
 
-  /* Soft green glow at the top of dark pages */
   .dark body,
   [data-theme="dark"] body {
-    background-image: radial-gradient(60rem 28rem at 50% -8rem,
-        rgba(92, 196, 138, 0.09),
-        transparent);
+    background-image: radial-gradient(
+      60rem 28rem at 50% -8rem,
+      rgba(92, 196, 138, 0.09),
+      transparent
+    );
     background-repeat: no-repeat;
   }
 
@@ -321,7 +291,6 @@
     cursor: pointer;
   }
 
-  /* phones: no grey flash on tap, and no double-tap-to-zoom delay */
   a,
   button,
   input,
@@ -336,11 +305,11 @@
   a {
     color: inherit;
     text-decoration: none;
-    transition: color 200ms ease;
   }
 
   img,
   video {
+    display: block;
     max-width: 100%;
   }
 
@@ -359,9 +328,6 @@
    5. SCROLLBAR
 ========================================= */
 
-/* Styled scrollbar for mouse devices only.
-   On phones, a styled ::-webkit-scrollbar makes Android browsers draw a permanent
-   8px bar that takes space, which showed up as a white strip on the right. */
 @media (hover: hover) and (pointer: fine) {
   ::-webkit-scrollbar {
     width: 8px;
@@ -393,7 +359,6 @@
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
@@ -403,13 +368,11 @@
     transition-duration: 0.01ms !important;
   }
 
-  /* a loading spinner must keep turning, otherwise it looks frozen */
   .animate-spin {
     animation-duration: 1s !important;
     animation-iteration-count: infinite !important;
   }
 
-  /* the home ribbon becomes a static, wrapped list (see Hero.tsx) */
   .kh-marquee {
     animation: none !important;
   }
@@ -419,9 +382,6 @@
    7. COMPONENTS
 ========================================= */
 
-/* Home hero crop ribbon: seamless loop.
-   Two identical groups, each item has its own right padding (no flex gap),
-   so shifting the track by -50% repeats without a jump. */
 @keyframes kh-marquee {
   from {
     transform: translate3d(0, 0, 0);
@@ -438,137 +398,36 @@
 }
 
 /* =========================================
-   8. RESPONSIVE FIXES
+   8. RESPONSIVE BASE FIXES
 ========================================= */
 
-/* Prevent unwanted horizontal overflow */
-html {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
-}
+/* Small screens */
 
-body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-/* Prevent grid and flex children from overflowing */
-main,
-section,
-article,
-aside,
-header,
-footer,
-nav {
-  min-width: 0;
-  max-width: 100%;
-}
-
-.flex > *,
-.grid > * {
-  min-width: 0;
-}
-
-/* Responsive media */
-img,
-video,
-iframe,
-svg {
-  max-width: 100%;
-}
-
-img,
-video {
-  height: auto;
-}
-
-/* Prevent long text overflow */
-h1,
-h2,
-h3,
-h4,
-p,
-span,
-a {
-  overflow-wrap: break-word;
-}
-
-/* Form responsiveness */
-input,
-textarea,
-select,
-button {
-  max-width: 100%;
-}
-
-/* Tablet */
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   html {
     scroll-padding-top: 4rem;
   }
 
-  section {
-    scroll-margin-top: 4rem;
-  }
-
-  .container {
-    width: 100%;
-    max-width: 100%;
-  }
-}
-
-/* Mobile */
-@media (max-width: 640px) {
-  html,
   body {
-    width: 100%;
-    overflow-x: clip;
+    overflow-x: hidden;
   }
 
-  h1 {
-    font-size: clamp(2rem, 8vw, 3rem);
-    line-height: 1.15;
-    overflow-wrap: anywhere;
-  }
-
-  h2 {
-    font-size: clamp(1.5rem, 6vw, 2.25rem);
-    line-height: 1.2;
-  }
-
-  p {
-    overflow-wrap: break-word;
-  }
-
-  button,
-  input,
-  select,
-  textarea {
-    min-width: 0;
-  }
-
-  img {
+  img,
+  video {
     max-width: 100%;
-    object-fit: cover;
   }
 }
 
-/* Small mobile devices */
+/* Very small screens */
+
 @media (max-width: 380px) {
-  h1 {
-    font-size: clamp(1.8rem, 8vw, 2.3rem);
+  html {
+    scroll-padding-top: 3.5rem;
   }
 }
 
 /* Landscape mobile */
+
 @media (max-height: 500px) and (orientation: landscape) {
   html {
     scroll-padding-top: 3.5rem;
