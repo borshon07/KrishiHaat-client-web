@@ -268,13 +268,19 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    /* stop phones from silently enlarging text in landscape */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     @apply font-sans;
   }
 
   body {
+    /* never allow sideways scrolling; "clip" (unlike "hidden") keeps sticky working */
+    overflow-x: clip;
     min-height: 100vh;
+    min-height: 100dvh; /* real visible height on phones (address bar aware) */
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
@@ -315,6 +321,18 @@
     cursor: pointer;
   }
 
+  /* phones: no grey flash on tap, and no double-tap-to-zoom delay */
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
   a {
     color: inherit;
     text-decoration: none;
@@ -341,28 +359,33 @@
    5. SCROLLBAR
 ========================================= */
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+/* Styled scrollbar for mouse devices only.
+   On phones, a styled ::-webkit-scrollbar makes Android browsers draw a permanent
+   8px bar that takes space, which showed up as a white strip on the right. */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
 
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
 
-::-webkit-scrollbar-thumb {
-  background: var(--muted-foreground);
-  border: 2px solid var(--background);
-  border-radius: 999px;
-}
+  ::-webkit-scrollbar-thumb {
+    background: var(--muted-foreground);
+    border: 2px solid var(--background);
+    border-radius: 999px;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
-}
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+  }
 
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--muted-foreground) var(--background);
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted-foreground) var(--background);
+  }
 }
 
 /* =========================================
@@ -380,9 +403,25 @@
     transition-duration: 0.01ms !important;
   }
 
+  /* a loading spinner must keep turning, otherwise it looks frozen */
+  .animate-spin {
+    animation-duration: 1s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  /* the home ribbon becomes a static, wrapped list (see Hero.tsx) */
+  .kh-marquee {
+    animation: none !important;
+  }
 }
 
-/* Home hero crop ribbon: seamless loop (two identical groups, shifted by -50%) */
+/* =========================================
+   7. COMPONENTS
+========================================= */
+
+/* Home hero crop ribbon: seamless loop.
+   Two identical groups, each item has its own right padding (no flex gap),
+   so shifting the track by -50% repeats without a jump. */
 @keyframes kh-marquee {
   from {
     transform: translate3d(0, 0, 0);
@@ -396,10 +435,4 @@
 .kh-marquee {
   animation: kh-marquee 32s linear infinite;
   will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kh-marquee {
-    animation: none;
-  }
 }
