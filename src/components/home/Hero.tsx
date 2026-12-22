@@ -32,10 +32,10 @@ const crops = [
 ];
 
 const stats = [
-  { value: 120, suffix: "+", unit: "", label: "Verified farmer groups" },
-  { value: 64, suffix: "", unit: "", label: "Districts covered" },
-  { value: 18500, suffix: "", unit: "kg", label: "Pre-ordered this season" },
+  { value: 6, suffix: "", unit: "", label: "Crop categories" },
+  { value: 64, suffix: "", unit: "", label: "Districts you can deliver to" },
   { value: 0, suffix: "", unit: "", label: "Middlemen in between" },
+  { value: 100, suffix: "%", unit: "", label: "Totals calculated on our server" },
 ];
 
 /* ---------- animation variants ---------- */
