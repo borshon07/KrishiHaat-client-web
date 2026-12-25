@@ -1,11 +1,11 @@
-
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 /* =========================================
-   KRISHIHAAT DESIGN SYSTEM
+   KRISHIHAAT — EARTHY LUXURY DESIGN SYSTEM
    Tailwind CSS v4 + shadcn/ui
+   Light + Dark Theme
 ========================================= */
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
@@ -17,67 +17,94 @@
 :root {
   color-scheme: light;
 
-  --forest: #173F2A;
-  --emerald: #218C55;
-  --leaf: #A5C96B;
-  --sage: #E5EEDF;
-  --cream: #F6F5EF;
-  --mango: #B7791F;
+  /* Brand Colors */
+  --forest: #354B35;
+  --emerald: #526D4B;
+  --leaf: #9BAE7A;
+  --sage: #DCE2D2;
+  --cream: #F4EBDD;
+  --mango: #C58B55;
 
-  --background: #F6F5EF;
-  --foreground: #1C2620;
+  /* Additional Brand Colors */
+  --olive: #667653;
+  --terracotta: #B8754A;
+  --sand: #D7D0B8;
+  --earth: #80634A;
 
-  --primary: #173F2A;
+  /* Main */
+  --background: #F4EBDD;
+  --foreground: #242B23;
+
+  /* Primary */
+  --primary: #354B35;
   --primary-foreground: #FFFFFF;
 
-  --secondary: #E9EFE6;
-  --secondary-foreground: #173F2A;
+  /* Secondary */
+  --secondary: #E7E1D3;
+  --secondary-foreground: #354B35;
 
-  --accent: #E5EEDF;
-  --accent-foreground: #173F2A;
+  /* Accent */
+  --accent: #E8DDCA;
+  --accent-foreground: #354B35;
 
-  --card: #FFFFFF;
-  --card-foreground: #1C2620;
+  /* Card */
+  --card: #FFFCF7;
+  --card-foreground: #242B23;
 
-  --popover: #FFFFFF;
-  --popover-foreground: #1C2620;
+  /* Popover */
+  --popover: #FFFCF7;
+  --popover-foreground: #242B23;
 
-  --muted: #ECEFE8;
-  --muted-foreground: #5F6D63;
+  /* Muted */
+  --muted: #EAE5DA;
+  --muted-foreground: #6C7063;
 
-  --border: #DDE4D9;
-  --input: #D5DED1;
-  --ring: #218C55;
+  /* Borders & Inputs */
+  --border: #DDD5C5;
+  --input: #D5CBB9;
+  --ring: #667653;
 
-  --destructive: #DC4848;
+  /* Status */
+  --destructive: #B94B42;
   --destructive-foreground: #FFFFFF;
 
-  --chart-1: #218C55;
-  --chart-2: #A5C96B;
-  --chart-3: #547A5D;
-  --chart-4: #D7A84B;
-  --chart-5: #8B9A85;
+  --success: #526D4B;
+  --warning: #B8754A;
 
-  --sidebar: #FFFFFF;
-  --sidebar-foreground: #1C2620;
-  --sidebar-primary: #173F2A;
+  /* Charts */
+  --chart-1: #526D4B;
+  --chart-2: #C58B55;
+  --chart-3: #84966C;
+  --chart-4: #9C7350;
+  --chart-5: #A6A18B;
+
+  /* Sidebar */
+  --sidebar: #F9F5EC;
+  --sidebar-foreground: #242B23;
+  --sidebar-primary: #354B35;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #E5EEDF;
-  --sidebar-accent-foreground: #173F2A;
-  --sidebar-border: #DDE4D9;
-  --sidebar-ring: #218C55;
+  --sidebar-accent: #E8DDCA;
+  --sidebar-accent-foreground: #354B35;
+  --sidebar-border: #DDD5C5;
+  --sidebar-ring: #667653;
 
+  /* Navbar Glass */
+  --kh-glass-bg: rgba(244, 235, 221, 0.78);
+  --kh-glass-border: rgba(53, 75, 53, 0.08);
+  --kh-glass-shadow: 0 8px 32px rgba(53, 75, 53, 0.08);
+
+  /* Shadows */
   --kh-shadow-soft:
-    0 1px 2px rgba(23, 63, 42, 0.04),
-    0 6px 20px rgba(23, 63, 42, 0.05);
+    0 1px 2px rgba(53, 75, 53, 0.03),
+    0 6px 20px rgba(53, 75, 53, 0.05);
 
   --kh-shadow-card:
-    0 4px 16px rgba(23, 63, 42, 0.05),
-    0 12px 32px rgba(23, 63, 42, 0.06);
+    0 4px 16px rgba(53, 75, 53, 0.045),
+    0 12px 32px rgba(53, 75, 53, 0.055);
 
   --kh-shadow-elevated:
-    0 12px 32px rgba(23, 63, 42, 0.10),
-    0 24px 60px rgba(23, 63, 42, 0.08);
+    0 12px 32px rgba(53, 75, 53, 0.09),
+    0 24px 60px rgba(53, 75, 53, 0.08);
 
   --radius: 0.75rem;
 }
@@ -90,67 +117,94 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --forest: #0A2116;
-  --emerald: #3FB373;
-  --leaf: #8FD09A;
-  --sage: #223A2A;
-  --cream: #EAF2EA;
-  --mango: #E3B14F;
+  /* Brand Colors */
+  --forest: #191F19;
+  --emerald: #84966C;
+  --leaf: #A8B99B;
+  --sage: #354435;
+  --cream: #EDE6D8;
+  --mango: #D49A65;
 
-  --background: #0E1711;
-  --foreground: #EAF2EA;
+  /* Additional Brand Colors */
+  --olive: #9BAE7A;
+  --terracotta: #D49A65;
+  --sand: #77715F;
+  --earth: #B99A78;
 
-  --primary: #5CC48A;
-  --primary-foreground: #06140C;
+  /* Main */
+  --background: #191F19;
+  --foreground: #EDE6D8;
 
-  --secondary: #1A2B21;
-  --secondary-foreground: #D5EBDA;
+  /* Primary */
+  --primary: #C58B55;
+  --primary-foreground: #191F19;
 
-  --accent: #1F3A29;
-  --accent-foreground: #9BE0B2;
+  /* Secondary */
+  --secondary: #293329;
+  --secondary-foreground: #E6E1D5;
 
-  --card: #16231A;
-  --card-foreground: #EAF2EA;
+  /* Accent */
+  --accent: #354435;
+  --accent-foreground: #C2D0AE;
 
-  --popover: #1B2A20;
-  --popover-foreground: #EAF2EA;
+  /* Card */
+  --card: #222B22;
+  --card-foreground: #EDE6D8;
 
-  --muted: #1B2A20;
-  --muted-foreground: #A9BBAD;
+  /* Popover */
+  --popover: #263126;
+  --popover-foreground: #EDE6D8;
 
-  --border: #2A4132;
-  --input: #35503E;
-  --ring: #5CC48A;
+  /* Muted */
+  --muted: #293329;
+  --muted-foreground: #B1B5A6;
 
-  --destructive: #F06464;
-  --destructive-foreground: #FFFFFF;
+  /* Borders & Inputs */
+  --border: #3A4538;
+  --input: #485342;
+  --ring: #C58B55;
 
-  --chart-1: #5CC48A;
-  --chart-2: #A5C96B;
-  --chart-3: #7DAF8A;
-  --chart-4: #E3B14F;
-  --chart-5: #8C9D91;
+  /* Status */
+  --destructive: #E4776D;
+  --destructive-foreground: #191F19;
 
-  --sidebar: #121E16;
-  --sidebar-foreground: #EAF2EA;
-  --sidebar-primary: #5CC48A;
-  --sidebar-primary-foreground: #06140C;
-  --sidebar-accent: #1F3A29;
-  --sidebar-accent-foreground: #9BE0B2;
-  --sidebar-border: #2A4132;
-  --sidebar-ring: #5CC48A;
+  --success: #A8B99B;
+  --warning: #D49A65;
 
+  /* Charts */
+  --chart-1: #A8B99B;
+  --chart-2: #D49A65;
+  --chart-3: #84966C;
+  --chart-4: #B99A78;
+  --chart-5: #9C9A85;
+
+  /* Sidebar */
+  --sidebar: #1D261D;
+  --sidebar-foreground: #EDE6D8;
+  --sidebar-primary: #C58B55;
+  --sidebar-primary-foreground: #191F19;
+  --sidebar-accent: #354435;
+  --sidebar-accent-foreground: #C2D0AE;
+  --sidebar-border: #3A4538;
+  --sidebar-ring: #C58B55;
+
+  /* Navbar Glass */
+  --kh-glass-bg: rgba(25, 31, 25, 0.82);
+  --kh-glass-border: rgba(237, 230, 216, 0.08);
+  --kh-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.24);
+
+  /* Shadows */
   --kh-shadow-soft:
-    0 1px 2px rgba(0, 0, 0, 0.30),
-    0 8px 24px rgba(0, 0, 0, 0.25);
+    0 1px 2px rgba(0, 0, 0, 0.22),
+    0 6px 20px rgba(0, 0, 0, 0.18);
 
   --kh-shadow-card:
-    0 4px 16px rgba(0, 0, 0, 0.30),
-    0 12px 32px rgba(0, 0, 0, 0.30);
+    0 4px 16px rgba(0, 0, 0, 0.22),
+    0 12px 32px rgba(0, 0, 0, 0.20);
 
   --kh-shadow-elevated:
-    0 12px 32px rgba(0, 0, 0, 0.40),
-    0 24px 60px rgba(0, 0, 0, 0.35);
+    0 12px 32px rgba(0, 0, 0, 0.35),
+    0 24px 60px rgba(0, 0, 0, 0.30);
 }
 
 /* =========================================
@@ -158,9 +212,11 @@
 ========================================= */
 
 @theme inline {
+  /* Main */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
+  /* Semantic */
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
 
@@ -186,6 +242,7 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
 
+  /* Brand */
   --color-forest: var(--forest);
   --color-emerald: var(--emerald);
   --color-leaf: var(--leaf);
@@ -193,9 +250,22 @@
   --color-cream: var(--cream);
   --color-mango: var(--mango);
 
-  --font-sans: var(--font-geist-sans);
+  --color-olive: var(--olive);
+  --color-terracotta: var(--terracotta);
+  --color-sand: var(--sand);
+  --color-earth: var(--earth);
+
+  /* Status */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  /* Typography */
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-display);
+  --font-bangla: var(--font-bangla);
   --font-mono: var(--font-geist-mono);
 
+  /* Radius */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -204,10 +274,12 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
+  /* Shadows */
   --shadow-soft: var(--kh-shadow-soft);
   --shadow-card: var(--kh-shadow-card);
   --shadow-elevated: var(--kh-shadow-elevated);
 
+  /* Sidebar */
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -217,6 +289,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
+  /* Charts */
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -229,6 +302,7 @@
 ========================================= */
 
 @layer base {
+
   *,
   *::before,
   *::after {
@@ -252,9 +326,13 @@
     min-height: 100vh;
     min-height: 100dvh;
     margin: 0;
-    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+
+    font-family: var(--font-jakarta), Arial, Helvetica, sans-serif;
     font-feature-settings: "ss01" on;
     text-rendering: optimizeLegibility;
+
+    background-color: var(--background);
+    color: var(--foreground);
 
     transition:
       background-color 250ms ease,
@@ -265,11 +343,9 @@
 
   .dark body,
   [data-theme="dark"] body {
-    background-image: radial-gradient(
-      60rem 28rem at 50% -8rem,
-      rgba(92, 196, 138, 0.09),
-      transparent
-    );
+    background-image: radial-gradient(60rem 28rem at 50% -8rem,
+        rgba(197, 139, 85, 0.075),
+        transparent);
     background-repeat: no-repeat;
   }
 
@@ -359,6 +435,7 @@
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -379,8 +456,10 @@
 }
 
 /* =========================================
-   7. COMPONENTS
+   7. COMPONENTS & UTILITIES
 ========================================= */
+
+/* Marquee */
 
 @keyframes kh-marquee {
   from {
@@ -397,11 +476,50 @@
   will-change: transform;
 }
 
+/* Premium Glass Surface */
+
+.kh-glass {
+  background: var(--kh-glass-bg);
+  border: 1px solid var(--kh-glass-border);
+  box-shadow: var(--kh-glass-shadow);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+/* Premium Card */
+
+.kh-card {
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--kh-shadow-card);
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    transform 250ms ease;
+}
+
+/* Accent Gradient */
+
+.kh-gradient {
+  background: linear-gradient(135deg,
+      var(--forest),
+      var(--olive));
+  color: #FFFFFF;
+}
+
+.kh-gradient-warm {
+  background: linear-gradient(135deg,
+      var(--terracotta),
+      var(--mango));
+  color: #191F19;
+}
+
 /* =========================================
    8. RESPONSIVE BASE FIXES
 ========================================= */
-
-/* Small screens */
 
 @media (max-width: 640px) {
   html {
@@ -418,15 +536,11 @@
   }
 }
 
-/* Very small screens */
-
 @media (max-width: 380px) {
   html {
     scroll-padding-top: 3.5rem;
   }
 }
-
-/* Landscape mobile */
 
 @media (max-height: 500px) and (orientation: landscape) {
   html {
