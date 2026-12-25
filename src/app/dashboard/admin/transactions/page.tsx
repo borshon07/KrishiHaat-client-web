@@ -3,12 +3,21 @@ import { useState } from "react";
 import DataTable from "@/components/dashboard/DataTable";
 import StatusBadge from "@/components/shared/StatusBadge";
 import { useApi } from "@/hooks/useApi";
+import PageHeader from "@/components/dashboard/PageHeader";
+import FilterTabs from "@/components/dashboard/FilterTabs";
 
 type Result = {
   revenue: number;
   payments: {
-    _id: string; tranId: string; buyerEmail: string; operatorEmail: string; cropName: string;
-    amount: number; cardType?: string; status: string; createdAt: string;
+    _id: string;
+    tranId: string;
+    buyerEmail: string;
+    operatorEmail: string;
+    cropName: string;
+    amount: number;
+    cardType?: string;
+    status: string;
+    createdAt: string;
   }[];
 };
 
@@ -20,24 +29,47 @@ export default function TransactionsPage() {
     .map((p) => ({
       key: p._id,
       cells: [
-        p.tranId, p.buyerEmail, p.operatorEmail, p.cropName, `৳${p.amount}`, p.cardType || "-",
+        p.tranId,
+        p.buyerEmail,
+        p.operatorEmail,
+        p.cropName,
+        `৳${p.amount}`,
+        p.cardType || "-",
         <StatusBadge key="s" status={p.status.toLowerCase()} />,
         new Date(p.createdAt).toLocaleDateString("en-GB"),
       ],
     }));
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Transactions</h1>
-        <select value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Filter by status"
-          className="rounded-md border bg-background px-3 py-2 text-sm">
-          {["all", "VALID", "FAILED", "CANCELLED"].map((s) => <option key={s}>{s}</option>)}
-        </select>
+    <div className="space-y-5">
+      <PageHeader title="Transactions">
+        <FilterTabs
+          value={filter}
+          onChange={setFilter}
+          options={["all", "VALID", "FAILED", "CANCELLED"]}
+        />
+      </PageHeader>
+      <div className="rounded-xl bg-forest p-5 text-white dark:border dark:bg-card">
+        <p className="text-sm opacity-80">Total valid revenue</p>
+        <p className="text-3xl font-bold text-mango">
+          ৳{(data?.revenue ?? 0).toLocaleString("en-IN")}
+        </p>
       </div>
-      <p className="font-semibold">Total valid revenue: ৳{data?.revenue ?? 0}</p>
-      <DataTable head={["Transaction ID", "Buyer", "Operator", "Crop", "Amount", "Method", "Status", "Date"]}
-        rows={rows} error={error} empty="No transactions found." />
+      <DataTable
+        head={[
+          "Transaction ID",
+          "Buyer",
+          "Operator",
+          "Crop",
+          "Amount",
+          "Method",
+          "Status",
+          "Date",
+        ]}
+        rows={rows}
+        error={error}
+        empty="No transactions found."
+      />
     </div>
   );
 }

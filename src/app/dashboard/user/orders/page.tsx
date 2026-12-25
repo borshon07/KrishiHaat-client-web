@@ -3,6 +3,8 @@ import { useState } from "react";
 import DataTable from "@/components/dashboard/DataTable";
 import StatusBadge from "@/components/shared/StatusBadge";
 import { useApi } from "@/hooks/useApi";
+import PageHeader from "@/components/dashboard/PageHeader";
+import FilterTabs from "@/components/dashboard/FilterTabs";
 
 type Order = {
   _id: string;
@@ -43,29 +45,21 @@ export default function OrdersPage() {
     }));
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">My Orders</h1>
-        <select
+    <div className="space-y-5">
+      <PageHeader title="My Orders" note="Track your harvest pre-orders">
+        <FilterTabs
           value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-          aria-label="Filter by status"
-          className="rounded-md border bg-background px-3 py-2 text-sm capitalize"
-        >
-          {[
+          onChange={setFilter}
+          options={[
             "all",
             "confirmed",
             "dispatched",
             "delivered",
             "cancelled",
             "failed",
-          ].map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
-      </div>
+          ]}
+        />
+      </PageHeader>
       <DataTable
         head={["Batch", "Farm", "Kg", "Total", "Harvest", "Status", "Payment"]}
         rows={rows}

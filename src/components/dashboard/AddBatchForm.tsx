@@ -8,7 +8,7 @@ import { api } from "@/lib/api";
 import { districts } from "@/lib/districts";
 import type { Batch } from "@/types/batch";
 
-const field = "w-full rounded-md border bg-background px-3 py-2 text-sm";
+const field = "kh-field";
 const numbers = [
   ["totalKg", "Total Kg", "1"],
   ["pricePerKg", "Price per Kg (BDT)", "any"],
@@ -63,8 +63,17 @@ export default function AddBatchForm({ name, email, farmName, batch, onDone }: P
     typeof batch?.harvestDate === "string" ? batch.harvestDate.slice(0, 10) : "";
 
   return (
-    <form onSubmit={submit} className="mx-auto grid w-full max-w-3xl gap-4 sm:grid-cols-2">
-      {!batch && <h1 className="text-2xl font-bold sm:col-span-2">Add a Batch</h1>}
+    <form
+      onSubmit={submit}
+      className="mx-auto grid w-full max-w-3xl gap-4 rounded-2xl border bg-card p-5 shadow-card sm:grid-cols-2 md:p-8"
+    >
+      {!batch && (
+        <div className="border-b pb-4 sm:col-span-2">
+          <h1 className="font-display text-3xl">Add a Batch</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Open your next harvest for pre-order</p>
+        </div>
+      )}
+
       <Input value={name ?? ""} readOnly aria-label="Operator name" />
       <Input value={email ?? ""} readOnly aria-label="Operator email" />
       <Input value={farmName ?? ""} readOnly aria-label="Farm name" className="sm:col-span-2" />
@@ -73,21 +82,15 @@ export default function AddBatchForm({ name, email, farmName, batch, onDone }: P
         <Input value={batch.cropName} readOnly aria-label="Crop" />
       ) : (
         <select name="cropId" required defaultValue="" className={field}>
-          <option value="" disabled>
-            Select crop
-          </option>
+          <option value="" disabled>Select crop</option>
           {crops.map((c) => (
-            <option key={c._id} value={c._id}>
-              {c.name}
-            </option>
+            <option key={c._id} value={c._id}>{c.name}</option>
           ))}
         </select>
       )}
 
       <select name="district" required defaultValue={batch?.district ?? ""} className={field}>
-        <option value="" disabled>
-          Select district
-        </option>
+        <option value="" disabled>Select district</option>
         {districts.map((d) => (
           <option key={d}>{d}</option>
         ))}
@@ -106,13 +109,7 @@ export default function AddBatchForm({ name, email, farmName, batch, onDone }: P
 
       <label className="space-y-1 text-sm">
         Harvest Date
-        <Input
-          name="harvestDate"
-          type="date"
-          min={tomorrow}
-          defaultValue={defaultHarvestDate}
-          required
-        />
+        <Input name="harvestDate" type="date" min={tomorrow} defaultValue={defaultHarvestDate} required />
       </label>
 
       {numbers.map(([key, text, step]) => (

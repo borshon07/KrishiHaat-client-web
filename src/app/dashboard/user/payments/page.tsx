@@ -1,5 +1,6 @@
 "use client";
 import DataTable from "@/components/dashboard/DataTable";
+import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/shared/StatusBadge";
 import { useApi } from "@/hooks/useApi";
 
@@ -19,9 +20,9 @@ export default function PaymentsPage() {
     ],
   }));
 
-  return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Payment History</h1>
+    return (
+    <div className="space-y-5">
+      <PageHeader title="Payment History" note="Every payment you have made" />
       <DataTable head={["Crop", "Amount", "Transaction ID", "Method", "Status", "Date"]}
         rows={rows} error={error} empty="No payments yet." />
     </div>
